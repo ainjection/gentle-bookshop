@@ -1251,27 +1251,28 @@
  {
   "slug": "big-book-of-why-little-ones",
   "asin": "B0HKBW1Q8G",
-  "title": "The Big Book of Why for Little Ones: 1,000 Questions and Answers for Curious Toddlers, Ages 2 to 5",
+  "title": "The Big Book of Why for Little Ones: 1,000 Questions and Answers for Curious Toddlers - A Fully Illustrated First Encyclopedia of Why, Ages 2 to 5",
   "short": "Big Book of Why for Little Ones",
   "cover": "big-book-of-why-little-ones.jpg",
   "shelf": "curious",
   "shelf_name": "Curious Kids",
-  "tagline": "1,000 questions, a picture for every one, for the youngest askers.",
+  "tagline": "For children aged 2 to 5 who ask why about everything, and the parents and grandparents reading with them. 1,000 questions across ten chapters, each with a colourful picture and a short answer written to be read aloud.",
   "who": "Toddlers and pre-schoolers aged 2 to 5 and the grown-ups reading with them.",
   "facts": [
    "184 pages, full colour",
    "8.5 x 11 in",
    "Ages 2 to 5",
-   "1,000 questions, ten chapters",
-   "Paperback, $18.99. Also on Kindle"
+   "1,000 questions, ten chapters"
   ],
-  "samples": 7,
+  "samples": 6,
   "description": [
    "1,000 questions and answers with a colourful illustration for every question and short explanations to read aloud."
   ],
   "related": [
    "curious"
-  ]
+  ],
+  "author": "The Gentle Bookshop",
+  "advert": "assets/video/big-book-of-why-little-ones-advert.mp4"
  },
  {
   "slug": "halloween-mosaics-vol1",
@@ -1512,16 +1513,16 @@
   "cover": "bug-facts.jpg",
   "shelf": "curious",
   "shelf_name": "Curious Kids",
-  "tagline": "A housefly tastes with its feet. A velvet worm fires sticky slime. Tiny animals, enormous surprises.",
+  "tagline": "For curious kids aged 5 to 10, and the grown-ups reading along. Every page holds four illustrated discoveries about insects, spiders, snails and their tiny neighbours, from a housefly that tastes with its feet to a velvet worm that sprays sticky slime.",
   "who": "Curious kids aged 5 to 10 who turn over every log and stone, reluctant readers who want short, surprising facts, and the parents and teachers reading along. Part of the Curious Kids shelf.",
   "facts": [
    "144 pages, full colour",
    "8.5 x 11 in",
    "Ages 5 to 10",
    "500 discoveries, four to a page",
-   "Paperback, $19.99. Also on Kindle"
+   "Glossary, quiz and index"
   ],
-  "samples": 7,
+  "samples": 6,
   "description": [
    "A velvet worm fires sticky glue. A housefly tastes with its feet. An army ant colony builds a bridge out of its own bodies. The closer you look at small animals, the stranger the world gets.",
    "500 Gross and Amazing Bug Facts takes curious children on a tour of insects, spiders, centipedes, snails, slugs and their tiny neighbours. Every page holds four illustrated discoveries, written in clear language a five year old can follow and a ten year old will still enjoy.",
@@ -1530,7 +1531,9 @@
   ],
   "related": [
    "curious"
-  ]
+  ],
+  "author": "The Gentle Bookshop",
+  "advert": "assets/video/bug-facts-advert.mp4"
  },
  {
   "slug": "women-1951",
@@ -1573,16 +1576,16 @@
   "cover": "whodunit-cozy-village.jpg",
   "shelf": "mystery",
   "shelf_name": "Mystery Puzzles",
-  "tagline": "Sixty murder mysteries you solve with a pencil, plus one grand finale.",
+  "tagline": "For grown-ups who love cozy mysteries and logic puzzles. Each case is a painted floor plan of an English village house and one true statement from every guest: place them all, and whoever is left in the room with the victim is the killer.",
   "who": "For anyone who loves cozy mysteries, logic grid puzzles or a quiet screen break that makes them think. A lovely gift for a mum, a dad, a grandparent or a puzzle-mad friend.",
   "facts": [
    "108 pages",
    "8.5 x 11 in",
    "Full colour inside",
-   "60 cases plus a grand finale, hints and full solutions",
-   "Paperback, $12.99"
+   "60 cases plus a grand finale",
+   "Hints and full solutions"
   ],
-  "samples": 8,
+  "samples": 5,
   "description": [
    "Each case gives you a painted floor plan of an English village house seen from above, split into rooms and furnished with armchairs, teapots, pianos and potting sheds. Below it sits the cast, a painted portrait for every guest, and one true statement from each of them. Place every guest in the right square and the one left in the room with the body is the killer.",
    "These are logic puzzles, not stories to read. Every statement narrows down where somebody could have stood. In the Library. Beside the piano. North of Clara. Against an outer wall. Work through them one at a time and the answer falls into place. No guessing is ever needed. Every case has exactly one solution and you can reach it step by step.",
@@ -1591,7 +1594,9 @@
    "Painted village rooms, tea parties and rose gardens rather than crime scenes. Nothing graphic and nothing gory. Just a quiet afternoon, a kind hostess and one guest who was not what they seemed.",
    "Large 8.5 by 11 inch pages in full colour. A thoughtful present for anyone who enjoys cozy mysteries, logic grid puzzles or a screen break that makes them think.",
    "Every case has been checked twice. Our engine proves that each puzzle has one solution, then a second checker solves every case again from the printed clues."
-  ]
+  ],
+  "author": "The Gentle Book Shop",
+  "advert": "assets/video/whodunit-cozy-village-advert.mp4"
  },
  {
   "slug": "whodunit-naughty-list",
@@ -1942,25 +1947,26 @@
   "cover": "readable-handwriting-adults.jpg",
   "shelf": "learning",
   "shelf_name": "Handwriting, Learning & Focus",
-  "tagline": "Handwriting nobody can read, sometimes not even you. Thirty short sessions retrain your everyday print, about ten minutes at a time.",
+  "tagline": "For adults whose everyday handwriting has become hard to read on notes, lists, forms and cards. Inside are 30 short daily sessions of about ten minutes: trace, write over a paler model, then write on your own, with Before and After pages and a bonus cursive section.",
   "who": "Adults whose everyday handwriting has become hard to read on notes, lists, forms and cards. Works for right handed and left handed writers. This is a practice workbook for general use and is not medical advice.",
   "facts": [
-   "104 pages",
+   "116 pages",
    "8.5 x 11 in",
    "For adults",
    "30 daily sessions",
-   "Plain print, not cursive",
-   "Paperback, $9.99"
+   "Plain print, plus a bonus cursive section"
   ],
-  "samples": 7,
+  "samples": 6,
   "description": [
-   "Handwriting that nobody can read, sometimes not even you. This workbook retrains your everyday print in 30 short daily sessions, about ten minutes at a time. Plain print, not cursive, made for adults and not for children.",
+   "A print handwriting workbook made for adults, not for children. There are 30 daily sessions of about ten minutes each, in plain print rather than cursive.",
    "Each day is two facing pages. You trace, then write over a paler model, then write on your own, then use plain lines like a notebook. Every letter is shown with a start dot and an arrow for the first move, and the guide lines get smaller each week until you are writing at everyday size.",
-   "Week 1 rebuilds the letters one family at a time, then numbers. Week 2 evens out size. Week 3 works on spacing, staying on the line and upright letters. Week 4 puts it to work on a form, an envelope, phone messages, lists, cards and writing at speed. Before and After pages let you compare day 1 with day 30."
+   "Week 1 goes through the letters one family at a time, then numbers. Week 2 works on size. Week 3 works on spacing, staying on the line and upright letters. Week 4 puts it to use on a form, an envelope, phone messages, lists, cards and writing at speed. Before and After pages let you put day 1 beside day 30, and a bonus section at the back introduces joined-up cursive."
   ],
   "related": [
    "learning"
-  ]
+  ],
+  "author": "Bright Side Learning",
+  "advert": "assets/video/readable-handwriting-adults-advert.mp4"
  },
  {
   "slug": "middle-school-grammar",
@@ -1989,5 +1995,36 @@
   "related": [
    "learning"
   ]
+ },
+ {
+  "slug": "women-1977",
+  "asin": "B0HVY7D4P2",
+  "title": "101 Things Only Women Born in 1977 Remember: The 50th Birthday Gift for Her: Sticker Albums, Scrunchies, Dial-Up and the Class of '95 or '96, with Trivia Quizzes and Word Search Puzzles - Large Print",
+  "short": "Women Born in 1977: 101 Things Only She Remembers",
+  "cover": "women-1977.jpg",
+  "shelf": "gifts",
+  "shelf_name": "Birthday & Gift Books",
+  "tagline": "A 50th birthday gift for a wife, sister, best friend or coworker born in 1977. Inside are 101 dated memories, each tied to how old she was at the time, with 11 word searches, 50 quiz questions to read out loud and room to write her own stories.",
+  "who": "For a wife, sister, best friend, cousin, aunt or coworker who turns 50 in 2027. Part of the series 101 Things Only Women Remember, with books for women born in 1946, 1951, 1957 and 1967 too.",
+  "facts": [
+   "226 pages",
+   "6 x 9 in",
+   "Large print, 16 point",
+   "101 dated memories",
+   "11 word searches, 50 quiz questions"
+  ],
+  "samples": 6,
+  "description": [
+   "She grew up on sticker albums, slap bracelets and the screech of dial-up. This book gathers 101 of those memories, from Saturday morning cartoons in pajamas to prom night and the Class of '95 or '96, then on into her twenties with pagers and flip phones.",
+   "Every chapter gives her something to do: a quick quiz, boxes to check or lines to fill in. Every chapter also has an Ask Her question, so the family can sit beside her and hear the stories that are not written down anywhere.",
+   "There is a gift page for your message, 1977 at a glance, her playlist for every school year, a page of what things cost, five birthday table quizzes, a My Story section and a pencil drawing opening every chapter. Every date was checked, and the sources are listed at the back."
+  ],
+  "related": [
+   "women-1967",
+   "women-1957",
+   "women-1946"
+  ],
+  "author": "Janice Kingsley",
+  "advert": "assets/video/women-1977-advert.mp4"
  }
 ]

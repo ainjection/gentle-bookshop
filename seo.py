@@ -5,6 +5,7 @@ import glob, html, json, re
 
 BASE = 'https://ainjection.github.io/gentle-bookshop/'
 START, END = '<!--seo-->', '<!--/seo-->'
+PERSONS = {'Janice Kingsley': 'Person'}   # <meta name="author"> names that are people; any other name is an Organization
 
 def meta(page, prop):
     m = re.search(r'<meta (?:property|name)="%s" content="([^"]*)"' % re.escape(prop), page)
@@ -15,7 +16,7 @@ def book_ld(page, url):
     name = html.unescape(re.sub('<[^>]+>', '', h1.group(1))).strip() if h1 else meta(page, 'og:title')
     ld = {'@context': 'https://schema.org', '@type': 'Book', 'name': name, 'url': url,
           'image': meta(page, 'og:image'), 'description': meta(page, 'description'),
-          'author': {'@type': 'Organization', 'name': 'The Gentle Bookshop'},
+          'author': {'@type': PERSONS.get(meta(page, 'author'), 'Organization'), 'name': meta(page, 'author') or 'The Gentle Bookshop'},
           'publisher': {'@type': 'Organization', 'name': 'The Gentle Bookshop'},
           'bookFormat': 'https://schema.org/Paperback', 'inLanguage': 'en'}
     facts = ' | '.join(re.findall(r'<li>([^<]*)</li>', page))   # '|' so 'All ages' + '50 designs' never reads as 'ages 50'
