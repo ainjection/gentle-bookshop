@@ -3,935 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Gentle Bookshop: colouring books, bedtime stories and handwriting workbooks</title>
+<title>The Gentle Bookshop: coloring books, bedtime stories and handwriting workbooks</title>
 <meta property="og:title" content="The Gentle Bookshop" />
-<meta property="og:description" content="Colouring books, bedtime stories, handwriting workbooks and puzzles. Look inside every book before you buy." />
+<meta property="og:description" content="Coloring books, bedtime stories, handwriting workbooks and puzzles. Look inside every book before you buy." />
 <meta property="og:image" content="https://ainjection.github.io/gentle-bookshop/assets/hero-poster.jpg" />
 <meta property="og:type" content="website" />
-<meta name="description" content="Gentle books for little ones and golden years: colouring books, bedtime stories, handwriting workbooks, puzzles and gentle exercise for seniors.">
+<meta name="description" content="Gentle books for little ones and golden years: coloring books, bedtime stories, handwriting workbooks, puzzles and gentle exercise for seniors.">
+<meta name="theme-color" content="#07060b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700;800;900&family=Caveat:wght@600&display=swap">
-<style>
-:root{
-  --teal:#105c64; --teal-d:#0b454c; --cream:#fcf7ec; --paper:#fffdf8; --ink:#21302e; --orange:#f08c34; --yellow:#fac846; --muted:#5f7472;
-  --display:"Fraunces",Georgia,serif; --body:"Nunito","Segoe UI",system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-html,body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body)}
-a{color:inherit}
-
-/* packs: the front of the shop */
-.packs{position:relative;height:100vh;height:100svh;min-height:560px;background:#07060b;padding-top:62px;display:flex;flex-direction:column}
-.packs iframe{flex:1;width:100%;border:0;display:block;min-height:0}
-.nav.dark{background:#07060b;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}.nav.dark .brand,.nav.dark .brand span{color:#fac846}.nav.dark .links a{color:#fcf7ec}
-.nav.dark .pill{background:#ffffff1c;color:#fff!important;box-shadow:inset 0 0 0 1.5px #ffffff4d;border-color:transparent}.nav.dark .links a{white-space:nowrap}
-.nav.dark .pill[title],.nav.dark #sound{display:none}
-.packs .down{display:block;text-align:center;padding:12px;font-weight:800;color:#fac846;text-decoration:none;background:#07060b}.packs .down:hover{text-decoration:underline}
-/* nav */
-.nav{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:10px clamp(16px,4vw,44px);padding-top:calc(10px + env(safe-area-inset-top,0px));
-  background:linear-gradient(rgba(252,247,236,.92),rgba(252,247,236,.6));backdrop-filter:blur(6px);box-shadow:0 1px 0 rgba(16,92,100,.08)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--teal-d)}
-.brand img{width:38px;height:38px;border-radius:50%}
-.links{display:flex;gap:18px;font-weight:800;font-size:.92rem}
-.links a{text-decoration:none;color:var(--muted)}
-.links a:hover{color:var(--orange)}
-.pill{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(16,92,100,.2);border-radius:999px;padding:6px 14px;font:800 .85rem var(--body);background:var(--paper);color:var(--ink);cursor:pointer;white-space:nowrap}
-.pill b{color:var(--orange);font-variant-numeric:tabular-nums}
-.pill:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-@media (max-width:980px){.links{display:none}}
-@media (max-width:520px){.hide-sm{display:none}.nav{gap:8px}.brand span{display:none}}
-
-/* ---------- SHOPFRONT ---------- */
-.street{position:relative;height:100vh;min-height:700px;overflow:hidden;isolation:isolate;
-  background:linear-gradient(#ffd9a8 0%,#ffc98e 22%,#f7b88a 42%,#cfd8c9 70%,#9fc3bf 100%)}
-#sun{position:absolute;left:8%;top:14%;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fff6d6 0%,#ffe08a 45%,rgba(255,200,110,0) 72%)}
-.cloud{position:absolute;height:44px;border-radius:44px;background:rgba(255,250,240,.85);filter:blur(1px)}
-.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
-.cloud::before{width:56px;height:56px;left:22%;top:-26px}
-.cloud::after{width:40px;height:40px;left:52%;top:-18px}
-.bird{position:absolute;width:26px}
-#houses{position:absolute;left:0;right:0;bottom:22%;height:46%}
-#shop{position:absolute;right:4vw;bottom:21%;width:min(600px,50vw);aspect-ratio:640/560;z-index:4}
-#shop svg{width:100%;height:100%;overflow:visible}
-#shop .winbooks{position:absolute;left:12%;top:47%;width:44%;height:26%;display:flex;align-items:flex-end;justify-content:center;gap:4%}
-#shop .winbooks img{width:22%;border-radius:2px;box-shadow:0 4px 8px rgba(0,0,0,.35);transform-origin:bottom center}
-#poster{position:absolute;left:61%;top:47%;width:14%;aspect-ratio:3/4;border-radius:3px;overflow:hidden;background:#1a1028;display:grid;place-items:center;text-align:center;
-  color:#ffb347;font:800 clamp(8px,1vw,12px)/1.1 var(--body);padding:4px;box-shadow:0 3px 8px rgba(0,0,0,.4);text-decoration:none}
-#poster b{display:block;font-family:var(--display);font-size:1.3em;color:#ff7a1a}
-#pavement{position:absolute;left:0;right:0;bottom:0;height:22%;z-index:3;
-  background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 80px),linear-gradient(#c9b79a,#a8977d)}
-#kerb{position:absolute;left:0;right:0;bottom:21%;height:1.4%;background:#8c7b62;z-index:3}
-#lamp{position:absolute;left:46%;bottom:20%;width:70px;z-index:5}
-#walkers{position:absolute;inset:0;z-index:6;pointer-events:none}
-.leaf{position:absolute;width:22px;z-index:7;pointer-events:none}
-.copy{position:absolute;z-index:8;left:clamp(16px,5vw,80px);top:clamp(84px,12vh,130px);max-width:min(440px,90vw)}
-.kicker{font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;color:var(--teal)}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,3.9vw,3.4rem);line-height:1.02;margin:.25em 0 .3em;color:var(--teal-d)}
-h1 em{font-style:normal;color:var(--orange)}
-.copy p{font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.6;color:#3d4d4a;margin:0 0 1.2em;max-width:40ch}
-.cta{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;background:var(--orange);color:var(--ink);font-weight:900;text-decoration:none;
-  box-shadow:0 10px 24px rgba(240,140,52,.35);transition:transform .2s}
-.cta:hover{transform:translateY(-2px)}
-.cta.alt{background:var(--paper);color:var(--teal-d);box-shadow:inset 0 0 0 2px rgba(16,92,100,.25);margin-left:8px}
-.cta:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-.hint{position:absolute;z-index:8;left:50%;bottom:10px;transform:translateX(-50%);font-weight:800;font-size:.82rem;color:#5b4e3c;background:rgba(255,253,248,.75);padding:6px 14px;border-radius:999px;white-space:nowrap}
-
-/* walking books */
-.wb{position:absolute;left:0;top:0;width:120px;height:210px;pointer-events:auto;cursor:pointer}
-.wb .cv{position:absolute;left:0;top:0;width:120px;height:155px;border-radius:4px 7px 7px 4px;overflow:hidden;box-shadow:0 10px 20px rgba(0,0,0,.3);z-index:2}
-.wb .cv img{width:100%;height:100%;object-fit:cover;display:block}
-.wb svg{position:absolute;overflow:visible}
-.wb .legs{left:0;top:140px;width:120px;height:70px;z-index:1}
-.wb .arms{left:-36px;top:50px;width:192px;height:86px;z-index:3}
-.wb .eyes{left:0;top:-27px;width:120px;height:42px;z-index:4}
-.wb .say{position:absolute;left:50%;top:-80px;transform:translateX(-50%);background:var(--paper);border:2px solid var(--teal);border-radius:14px;padding:3px 12px;font:900 .95rem var(--body);color:var(--teal-d);opacity:0;transition:opacity .2s;white-space:nowrap;z-index:5}
-.wb.talk .say{opacity:1}
-
-/* hidden hedgehogs */
-.hog{position:absolute;z-index:9;width:46px;border:0;background:none;padding:0;cursor:pointer;opacity:.9;transition:transform .2s}
-.hog:hover{transform:scale(1.25)}
-.hog.got{animation:hogGot .7s forwards;pointer-events:none}
-@keyframes hogGot{40%{transform:scale(1.8) rotate(-15deg)}100%{transform:scale(0) translateY(-40px);opacity:0}}
-
-
-/* ---------- shared section bits ---------- */
-.abs{position:absolute}
-.sec-head{max-width:1180px;margin:0 auto;padding:0 clamp(16px,5vw,56px)}
-.sec-head h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.05;margin:.2em 0 .35em;text-wrap:balance}
-.sec-head p{font-size:1.08rem;line-height:1.6;max-width:60ch;margin:0}
-.kicker.light{color:var(--yellow)}
-.shelf-title{max-width:1180px;margin:46px auto 14px;padding:0 clamp(16px,5vw,56px);font-family:var(--display);font-weight:800;font-size:1.5rem}
-.shelf-title.light{color:#fcf7ec}
-.shelf{max-width:1180px;margin:0 auto;padding:0 clamp(16px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px}
-.card{display:grid;gap:8px;align-content:start}
-.card .cvr{position:relative;display:block;border-radius:6px;overflow:visible;aspect-ratio:1/1.1}
-.card .cvr img{width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 12px 26px rgba(0,0,0,.28);transition:transform .25s;display:block;position:relative;z-index:1}
-.card:hover .cvr img{transform:translateY(-6px) rotate(-1.5deg)}
-.card .cvr .peekeyes{position:absolute;left:50%;top:0;width:70px;margin-left:-35px;transform:translateY(20%);transition:transform .35s cubic-bezier(.34,1.8,.5,1);z-index:0}
-.card:hover .cvr .peekeyes{transform:translateY(-55%)}
-.card h4{margin:2px 0 0;font-size:.95rem;font-weight:900;line-height:1.3}
-.card h4 a{text-decoration:none;color:inherit}
-.card .acts{display:flex;flex-wrap:wrap;gap:6px}
-.card .buy{font-size:.8rem;font-weight:900;color:var(--ink);background:var(--orange);padding:7px 13px;border-radius:999px;text-decoration:none}
-.card .look{font-size:.8rem;font-weight:900;padding:6px 12px;border-radius:999px;text-decoration:none;border:2px solid currentColor;opacity:.85}
-.shelf.dark .card{color:#fcf7ec}
-
-/* ---------- nursery ---------- */
-.nursery{position:relative;padding:110px 0 90px;color:#fcf7ec;background:radial-gradient(120% 60% at 30% 10%,#23405a 0%,#152a3d 45%,#0d1b29 100%)}
-.nursery .sec-head h2 em{font-style:normal;color:var(--yellow)}
-.nursery .sec-head p{color:#c9d6de}
-.nursery-grid{max-width:1180px;margin:34px auto 0;padding:0 clamp(16px,5vw,56px);display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:stretch}
-.room{position:relative;min-height:560px;border-radius:26px;overflow:hidden;background:linear-gradient(#233c55 0%,#2b4a63 58%,#6b4b3a 58%,#5a3e30 100%);box-shadow:inset 0 0 0 3px rgba(250,200,70,.18)}
-.nwindow{position:absolute;left:8%;top:12%;width:38%;aspect-ratio:1/1.15;border-radius:120px 120px 10px 10px;overflow:hidden;background:radial-gradient(circle at 60% 30%,#1b3553,#0b1628);border:12px solid #e9dcc2}
-.nmoon{position:absolute;right:16%;top:12%;width:26%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffbe8,#f6ecc9 55%,#d9c78f);box-shadow:0 0 30px 8px rgba(246,236,201,.35)}
-.nstar{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff}
-#lstar{position:absolute;left:0;top:0;width:54px;height:54px}
-#lights{left:0;top:4%;width:100%;height:60px}
-.bulb{position:absolute;width:12px;height:16px;border-radius:50% 50% 45% 45%;box-shadow:0 0 14px 4px currentColor}
-#mobile{position:absolute;right:16%;top:0;width:180px;height:220px}
-.mstring{position:absolute;left:50%;top:0;width:2px;height:70px;background:#e9dcc2}
-.marm{position:absolute;left:50%;top:70px;width:0;height:0}
-.mitem{position:absolute;top:0;left:0;width:34px;text-align:center}
-.mitem i{display:block;width:2px;height:38px;margin:0 auto;background:#e9dcc2}
-.musicbox{position:absolute;right:8%;top:42%;width:110px;border:0;background:none;cursor:pointer;color:#fcf7ec;font:900 .8rem var(--body);display:grid;justify-items:center;gap:2px}
-.musicbox svg{width:100%}
-.musicbox:focus-visible{outline:3px solid var(--yellow);outline-offset:4px;border-radius:12px}
-#beds{position:absolute;left:2%;right:2%;bottom:5%;height:40%}
-.bed{position:absolute;bottom:0;width:16.5%;min-width:70px;cursor:pointer;text-decoration:none}
-.bed .bk{position:relative;width:84%;margin:0 auto;aspect-ratio:1/1.15;border-radius:4px;overflow:hidden;box-shadow:0 6px 12px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.34,1.6,.5,1);transform:translateY(18%)}
-.bed .bk img{width:100%;height:100%;object-fit:cover;display:block}
-.bed .frame{position:relative;margin-top:-30%;width:100%;display:block;z-index:2}
-.bed .eyes{position:absolute;left:8%;top:-12%;width:84%;z-index:1;transition:transform .35s cubic-bezier(.34,1.6,.5,1);transform:translateY(18%)}
-.bed .zz{position:absolute;left:60%;top:-30%;font:900 1.1rem var(--display);color:#c9d6de;opacity:.9}
-.bed .bub{position:absolute;left:50%;top:-58%;transform:translateX(-50%);white-space:nowrap;background:#fcf7ec;color:#152a3d;border-radius:12px;padding:3px 10px;font:900 .8rem var(--body);opacity:0;transition:opacity .2s;z-index:3}
-.bed.awake .bk,.bed.awake .eyes{transform:translateY(-8%)}
-.bed.awake .bub{opacity:1}
-.bed.awake .zz{opacity:0}
-.colour{border-radius:26px;background:#fcf7ec;color:var(--ink);padding:20px;display:grid;gap:14px;align-content:start;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.colour-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.colour-head h3{margin:0;font-family:var(--display);font-size:1.5rem;color:var(--teal-d)}
-.colour-head span{font-size:.85rem;font-weight:800;color:var(--muted)}
-.canvas-wrap{border-radius:14px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 2px rgba(16,92,100,.15)}
-#cpage{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
-.palette{display:flex;flex-wrap:wrap;gap:8px}
-.palette button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.15);cursor:pointer;transition:transform .15s}
-.palette button[aria-pressed="true"]{transform:scale(1.2);box-shadow:0 0 0 3px var(--teal)}
-.palette button:focus-visible,.picker button:focus-visible,.soft:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.picker{display:flex;gap:8px}
-.picker button{width:58px;height:58px;border-radius:10px;border:2px solid rgba(16,92,100,.2);padding:0;overflow:hidden;background:#fff;cursor:pointer}
-.picker button[aria-pressed="true"]{border-color:var(--orange);border-width:3px}
-.picker img{width:100%;height:100%;object-fit:cover}
-.colour-foot{display:flex;gap:10px;flex-wrap:wrap}
-.soft{font:900 .9rem var(--body);border-radius:999px;padding:10px 18px;border:2px solid rgba(16,92,100,.25);background:#fff;color:var(--teal-d);cursor:pointer;text-decoration:none}
-@media (max-width:860px){.nursery-grid{grid-template-columns:1fr}.room{min-height:480px}}
-
-
-/* ---------- curious kids ---------- */
-.curious{position:relative;padding:110px 0 90px;background:linear-gradient(#fff4d6,#ffe9b8)}
-.curious .sec-head h2 em,.learning .sec-head h2 em,.golden .sec-head h2 em{font-style:normal;color:var(--orange)}
-.curious .sec-head h2,.learning .sec-head h2,.golden .sec-head h2{color:var(--teal-d)}
-.cur-stage{position:relative;max-width:1180px;margin:30px auto 0;padding:0 clamp(16px,5vw,56px);display:grid;grid-template-columns:320px 1fr;gap:30px;align-items:start}
-.bigbook{position:relative;padding-top:40px}
-.bigbook svg{width:100%;filter:drop-shadow(0 16px 20px rgba(16,92,100,.25))}
-#qmarks{position:absolute;inset:0;pointer-events:none}
-.qm{position:absolute;left:50%;top:40%;font:800 2.2rem var(--display);color:var(--orange)}
-.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;perspective:1200px}
-.qcard{position:relative;height:210px;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.5,1);text-align:left;font-family:var(--body)}
-.qcard.flip{transform:rotateY(180deg)}
-.qcard .f,.qcard .b{position:absolute;inset:0;border-radius:18px;padding:18px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 24px rgba(16,92,100,.18)}
-.qcard .f{background:var(--teal);color:#fffdf8}
-.qcard .f b{font:800 1.3rem/1.2 var(--display)}
-.qcard .f i{font-style:normal;font:800 2.6rem var(--display);color:var(--yellow);align-self:flex-end;line-height:1}
-.qcard .b{background:#fffdf8;color:var(--ink);transform:rotateY(180deg);font-size:.95rem;line-height:1.45}
-.qcard .b small{font-weight:900;color:var(--orange);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
-.qcard.gross .f{background:#6a8f2a}
-.qcard:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:18px}
-.deal{grid-column:2;justify-self:start}
-@media (max-width:820px){.cur-stage{grid-template-columns:1fr}.bigbook{max-width:260px;margin:0 auto}.deal{grid-column:1}}
-
-/* ---------- handwriting ---------- */
-.learning{position:relative;padding:110px 0 90px;background:#fffdf8}
-.learn-grid{position:relative;max-width:1180px;margin:30px auto 0;padding:0 clamp(16px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
-.notepad{position:relative;border-radius:18px;min-height:380px;padding:70px 30px 30px 90px;box-shadow:0 20px 40px rgba(16,92,100,.15);
-  background:linear-gradient(90deg,transparent 64px,#f3a1a1 64px,#f3a1a1 67px,transparent 67px),repeating-linear-gradient(#fffef6 0 46px,#bcd8e8 46px 48px);overflow:hidden}
-.npline{font-family:"Caveat",cursive;font-size:clamp(3rem,5vw,4.4rem);color:#1f4fa0;line-height:1;white-space:nowrap;clip-path:inset(0 100% 0 0)}
-.npline.small{font-size:clamp(2.2rem,3.4vw,3rem);margin-top:40px;color:#105c64}
-#pencil2{position:absolute;width:190px;left:0;top:0;transform-origin:0 50%;pointer-events:none}
-.trace{border-radius:18px;background:var(--cream);padding:20px;display:grid;gap:12px;align-content:start;box-shadow:0 20px 40px rgba(16,92,100,.15)}
-.trace-wrap{position:relative;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px rgba(16,92,100,.15);overflow:hidden}
-#tcanvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
-#star{position:absolute;left:50%;top:50%;font-size:200px;line-height:1;color:var(--yellow);text-shadow:0 0 30px rgba(250,200,70,.8),0 6px 0 #c98f14;transform:translate(-50%,-50%) scale(0);pointer-events:none;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
-#star.on{transform:translate(-50%,-50%) scale(1) rotate(12deg)}
-@media (max-width:820px){.learn-grid{grid-template-columns:1fr}}
-
-/* ---------- colouring nook ---------- */
-.nook{position:relative;padding:110px 0 90px;color:#fcf7ec;background:radial-gradient(90% 60% at 30% 30%,#3b2a1e 0%,#2a1d15 55%,#1b130d 100%)}
-.nook .sec-head h2 em{font-style:normal;color:var(--yellow)}
-.nook .sec-head p{color:#e2d3bf}
-.kitwrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,5vw,56px)}
-.kitlead{color:#e2d3bf;max-width:60ch;margin:0 0 18px;line-height:1.6}
-.kitlead a{color:var(--yellow);font-weight:800}
-.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
-.kitem{display:flex;flex-direction:column;gap:6px;padding:12px 12px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fcf7ec;text-decoration:none;transition:transform .2s,border-color .2s}
-.kitem:hover{transform:translateY(-3px);border-color:var(--yellow)}
-.kitem img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;margin-bottom:8px;display:block}
-.kitem .kpick{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
-.kitem strong{font-size:1.02rem;line-height:1.25}
-.kitem small{color:#e2d3bf;font-size:.9rem;line-height:1.4}
-.kitnote{color:#b8a68f;font-size:.85rem;margin-top:14px}
-.nook-grid{max-width:1180px;margin:30px auto 0;padding:0 clamp(16px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-.nook-scene{position:relative;min-height:380px}
-.lampglow{position:absolute;left:10%;top:-10%;width:80%;height:90%;border-radius:50%;background:radial-gradient(circle,rgba(255,200,110,.35),transparent 65%)}
-.chair{position:absolute;left:4%;bottom:0;width:78%}
-.tea{position:absolute;right:4%;bottom:6%;width:22%}
-.brushpage{position:relative;max-width:460px;justify-self:center;width:100%;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);cursor:crosshair;background:#fff}
-.brushpage img{display:block;width:100%;height:auto}
-.brushpage .tint{position:absolute;inset:0;mix-blend-mode:color;opacity:0;transition:opacity .3s;
-  background:radial-gradient(35% 30% at 30% 35%,#f08c34,transparent 70%),radial-gradient(35% 35% at 70% 60%,#3f8f9a,transparent 70%),radial-gradient(40% 30% at 45% 85%,#6aa84f,transparent 70%),radial-gradient(35% 30% at 75% 20%,#fac846,transparent 70%),#b86a3a;
-  -webkit-mask-image:radial-gradient(circle 120px at var(--bx,50%) var(--by,50%),#000 55%,transparent 100%);mask-image:radial-gradient(circle 120px at var(--bx,50%) var(--by,50%),#000 55%,transparent 100%)}
-.brushpage:hover .tint{opacity:.9}
-.brushpage .tip{position:absolute;left:12px;bottom:12px;background:rgba(27,19,13,.8);color:#fcf7ec;font-size:.8rem;font-weight:800;padding:6px 12px;border-radius:999px}
-@media (max-width:820px){.nook-grid{grid-template-columns:1fr}.nook-scene{min-height:280px}}
-
-/* ---------- golden years ---------- */
-.golden{position:relative;padding:110px 0 90px;background:linear-gradient(#f4ede0,#efe3cf)}
-.golden .sec-head p{font-size:1.2rem}
-.gold-grid{max-width:1180px;margin:30px auto 0;padding:0 clamp(16px,5vw,56px);display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:stretch}
-.parlour{position:relative;min-height:420px;border-radius:24px;background:linear-gradient(#e7d6bd 0 68%,#b98b62 68%);box-shadow:inset 0 0 0 3px rgba(138,90,54,.25);overflow:hidden}
-.exercise{position:absolute;left:4%;top:6%;width:56%}
-.exercise svg{width:100%}
-.excap{display:grid;gap:2px;font-size:1.15rem}
-.excap b{font-family:var(--display);color:var(--teal-d);font-size:1.4rem}
-.excap span{color:var(--muted);font-weight:800;font-size:.9rem}
-.cat{position:absolute;right:5%;bottom:10%;width:34%;cursor:pointer}
-.cat .zz{position:absolute;right:10%;top:-18%;font:800 1rem var(--display);color:#8a5a36;opacity:0;transition:opacity .3s}
-.cat:hover .zz{opacity:1}
-.gclock{position:absolute;right:8%;top:8%;width:20%}
-.dial{border-radius:24px;background:#fffdf8;padding:22px;box-shadow:0 20px 40px rgba(138,90,54,.18);display:grid;gap:14px;align-content:start}
-.dialrow{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
-.dialface{position:relative}
-.dialface svg{width:100%}
-.years{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.years button{font:900 1.3rem var(--body);padding:10px;border-radius:14px;border:3px solid rgba(16,92,100,.2);background:#fff;color:var(--teal-d);cursor:pointer}
-.years button[aria-pressed="true"]{background:var(--teal);color:#fffdf8;border-color:var(--teal)}
-.years button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.bornbook{display:grid;gap:8px;text-decoration:none;color:var(--ink);font-weight:900;font-size:1.05rem;line-height:1.3}
-.bornbook img{width:100%;border-radius:8px;box-shadow:0 16px 30px rgba(0,0,0,.25);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
-@media (max-width:820px){.gold-grid{grid-template-columns:1fr}.parlour{min-height:360px}}
-
-/* ---------- seasonal ---------- */
-.season{position:relative;overflow:hidden;padding:110px 0 90px;color:#f3ecff;background:radial-gradient(120% 70% at 75% 10%,#35205a 0%,#22133a 40%,#0b0816 85%)}
-.season .sec-head h2 em{font-style:normal;color:#ff974b}
-.season .sec-head p{color:#b9a9d6}
-.season .cta{margin-top:18px}
-.smoon{position:absolute;right:8%;top:60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffbe8,#f6ecc9 45%,#d9c78f);box-shadow:0 0 60px 20px rgba(246,236,201,.3)}
-.season-inner{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
-.scar{position:relative;height:340px;perspective:1100px}
-.sring{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
-.sring img{position:absolute;width:130px;height:170px;margin:-85px 0 0 -65px;object-fit:cover;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.6)}
-.sghost{position:absolute;width:90px;opacity:.75;pointer-events:none}
-.xmas{max-width:1180px;margin:40px auto 0}
-@media (max-width:820px){.season-inner{grid-template-columns:1fr}.scar{height:260px}.smoon{width:100px;height:100px}}
-
-/* ---------- footer + prize ---------- */
-.foot{background:var(--teal-d);color:#d9ecea;padding:40px clamp(16px,5vw,56px)}
-.foot-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
-.brand2{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--yellow)}
-.foot p{margin:6px 0 0}
-.flinks{display:flex;flex-wrap:wrap;gap:16px;font-weight:800}
-.flinks a{color:#fcf7ec}
-.prize{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(11,69,76,.55);backdrop-filter:blur(4px)}
-.prize[hidden]{display:none!important}
-.pbox{max-width:min(460px,90vw);text-align:center;background:var(--paper);border-radius:22px;padding:30px 26px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.pbox h3{font-family:var(--display);font-size:1.9rem;color:var(--teal-d);margin:0 0 10px}
-.pbox p{color:var(--muted);line-height:1.6}
-
-@media (max-width:760px){
-  .copy{top:72px}
-  #lamp{display:none}
-  h1{font-size:2rem}
-  #shop{right:auto;left:50%;transform:translateX(-50%);bottom:20%;width:94vw}
-  .cta.alt{margin:10px 0 0}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.mystery{position:relative;padding:clamp(60px,8vw,100px) 0 clamp(50px,6vw,80px);background:radial-gradient(70% 90% at 70% 40%,#3a1a20 0%,#1d1418 55%,#120d10 100%);color:#fcf7ec}
-.mystery .pin{max-width:1180px;margin:0 auto;padding:0 clamp(16px,5vw,56px);display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.mystery h2{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.05;margin:.2em 0 .35em;color:#fcf7ec}
-.mystery h2 em{font-style:italic;color:#fac846}
-.mystery p{font-size:1.15rem;line-height:1.6;color:#e9dccf;max-width:540px;margin:0 0 22px}
-.mystery .kicker{color:#fac846}
-.mystery video{display:block;width:100%;max-width:340px;margin:0 auto;border-radius:16px;border:4px solid #fac846;box-shadow:0 24px 60px rgba(0,0,0,.55);background:#000}
-.mystery .vcap{text-align:center;font-weight:800;color:#fac846;margin-top:12px;font-size:.95rem}
-@media (max-width:760px){.mystery .pin{grid-template-columns:1fr;gap:30px}}
-.poetry{position:relative;padding:clamp(60px,8vw,100px) clamp(16px,4vw,48px);background:radial-gradient(60% 80% at 75% 45%,#f6dfe3 0%,#e3ebf5 45%,var(--cream) 80%)}
-.poetry .pin{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.poetry h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(2.4rem,4.6vw,3.6rem);line-height:1.05;margin:.2em 0 .35em;color:#3b3540}
-.poetry h2 em{font-style:italic;color:#a06a5e}
-.poetry p{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;line-height:1.45;color:#5a5258;max-width:520px;margin:0 0 26px}
-.poetry .kicker{color:#a06a5e}
-.poetry .cta{background:#3b3540;color:#fff;box-shadow:0 10px 26px rgba(59,53,64,.25)}
-.pfan{position:relative;height:380px}
-.pfan img{position:absolute;width:40%;max-width:210px;border-radius:3px;box-shadow:0 18px 40px rgba(60,40,30,.25)}
-@media (max-width:820px){.poetry .pin{grid-template-columns:1fr;text-align:center}.poetry p{margin-left:auto;margin-right:auto}.pfan{height:300px;max-width:420px;width:100%;margin:0 auto}}
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700;800;900&display=swap">
+<link rel="stylesheet" href="shop.css">
 <!--seo--><link rel="canonical" href="https://ainjection.github.io/gentle-bookshop/" /><!--/seo-->
 </head>
 <body>
-
-<nav class="nav dark" aria-label="Main">
-  <a class="brand" href="#packs-top"><img src="assets/logo.png" alt=""><span>The Gentle Bookshop</span></a>
-  <div class="links">
-    <a href="#little">Little ones</a><a href="#curious">Curious kids</a><a href="#learning">Handwriting</a><a href="#golden">Golden years</a><a href="#mystery">Mysteries</a><a href="#poetry">Poetry</a><a href="#season">Halloween</a>
-  </div>
-  <a class="pill" style="text-decoration:none;color:inherit" href="https://amazon.com/author/thegentlebookshop" target="_blank" rel="noopener">All books<span class="hide-sm"> on Amazon</span></a>
-  <span class="pill" title="Hidden baby hedgehogs found">Hedgehogs<span class="hide-sm"> found</span> <b id="hcount">0/5</b></span>
-  <button class="pill" id="sound" type="button" aria-pressed="false">Sound <b>off</b></button>
+<nav class="nav" aria-label="Main">
+<a class="brand" href="#packs-top"><img src="assets/logo.png" alt=""><span>The Gentle Bookshop</span></a>
+<div class="links"><a href="#christmas">Christmas</a><a href="#little">Little ones</a><a href="#curious">Curious kids</a><a href="#learning">Handwriting</a><a href="#nook">Coloring</a><a href="#golden">Golden years</a><a href="#mystery">Mysteries</a><a href="#poetry">Poetry</a><a href="#season">Halloween</a></div>
+<a class="pill" href="https://amazon.com/author/thegentlebookshop" target="_blank" rel="noopener">All books<span class="hide-sm"> on Amazon</span></a>
 </nav>
-
-<section class="packs" id="packs-top" aria-label="Tear open a pack of our books">
-  <iframe id="packsframe" src="packs/index.html" title="Three foil packs of books in 3D. Tear one open."></iframe>
-  <a class="down" href="#top">Or walk around the shop</a>
-</section>
-
-<section class="street" id="top" aria-label="The Gentle Bookshop">
-  <div id="sun"></div>
-  <div class="cloud" style="width:150px;left:62%;top:12%"></div>
-  <div class="cloud" style="width:110px;left:30%;top:20%;opacity:.8"></div>
-  <svg id="houses" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <g fill="#d7a98a"><path d="M0 420 V210 L90 140 L180 210 V420Z"/><path d="M180 420 V240 H330 V420Z"/><path d="M1080 420 V190 L1170 120 L1260 190 V420Z"/><path d="M1260 420 V230 H1440 V420Z"/></g>
-    <g fill="#c48f72"><rect x="30" y="260" width="40" height="50" rx="4"/><rect x="110" y="260" width="40" height="50" rx="4"/><rect x="220" y="290" width="40" height="46" rx="4"/><rect x="1110" y="250" width="40" height="50" rx="4"/><rect x="1190" y="250" width="40" height="50" rx="4"/><rect x="1300" y="280" width="40" height="46" rx="4"/></g>
-    <g fill="#fff0c9" opacity=".85"><rect x="36" y="266" width="28" height="38" rx="3"/><rect x="1196" y="256" width="28" height="38" rx="3"/><rect x="1306" y="286" width="28" height="34" rx="3"/></g>
-  </svg>
-
-  <div id="shop">
-    <svg viewBox="0 0 640 560" aria-hidden="true">
-      <rect x="20" y="40" width="600" height="520" fill="#105c64"/>
-      <rect x="20" y="40" width="600" height="18" fill="#0b454c"/>
-      <rect x="60" y="80" width="520" height="90" rx="12" fill="#0b454c" stroke="#fac846" stroke-width="5"/>
-      <text x="320" y="138" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="46" fill="#fac846">The Gentle Bookshop</text>
-      <!-- awning -->
-      <g id="awning"><path d="M40 190 H600 L580 250 H60Z" fill="#fcf7ec"/>
-        <g fill="#f08c34"><path d="M40 190 H96 L92 250 H60Z"/><path d="M152 190 H208 L206 250 H150Z"/><path d="M264 190 H320 L320 250 H264Z"/><path d="M376 190 H432 L434 250 H378Z"/><path d="M488 190 H544 L548 250 H490Z"/></g>
-        <path d="M60 250 Q74 266 88 250 Q102 266 116 250 Q130 266 144 250 Q158 266 172 250 Q186 266 200 250 Q214 266 228 250 Q242 266 256 250 Q270 266 284 250 Q298 266 312 250 Q326 266 340 250 Q354 266 368 250 Q382 266 396 250 Q410 266 424 250 Q438 266 452 250 Q466 266 480 250 Q494 266 508 250 Q522 266 536 250 Q550 266 564 250 Q578 266 580 250" fill="#fcf7ec"/></g>
-      <!-- window -->
-      <rect x="60" y="270" width="320" height="180" rx="6" fill="#ffe7b3" stroke="#0b454c" stroke-width="10"/>
-      <rect x="60" y="270" width="320" height="180" rx="6" fill="url(#glow)"/>
-      <rect x="70" y="420" width="300" height="10" fill="#8a5a36"/>
-      <!-- door -->
-      <rect x="420" y="270" width="150" height="290" rx="6" fill="#0b454c"/>
-      <rect x="436" y="286" width="118" height="120" rx="4" fill="#ffe7b3"/>
-      <rect x="436" y="420" width="118" height="120" rx="4" fill="#0e5058"/>
-      <circle cx="540" cy="440" r="7" fill="#fac846"/>
-      <g id="bell"><path d="M495 262 V272" stroke="#6b5a3a" stroke-width="3"/><path d="M484 290 Q484 272 495 272 Q506 272 506 290Z" fill="#fac846" stroke="#8a6a1a" stroke-width="2"/><circle cx="495" cy="292" r="3" fill="#8a6a1a"/></g>
-      <!-- step + pumpkins -->
-      <rect x="400" y="548" width="190" height="14" fill="#8c7b62"/>
-      <g id="pumpkins"><ellipse cx="398" cy="540" rx="26" ry="20" fill="#f08c34" stroke="#b85f14" stroke-width="3"/><path d="M396 520 Q398 512 404 512" stroke="#3d6b24" stroke-width="4" fill="none"/>
-        <ellipse cx="600" cy="544" rx="18" ry="15" fill="#f5a04a" stroke="#b85f14" stroke-width="3"/></g>
-      <defs><radialGradient id="glow" cx=".5" cy=".4"><stop offset="0" stop-color="#fff6d6" stop-opacity=".9"/><stop offset="1" stop-color="#ffc56b" stop-opacity=".2"/></radialGradient></defs>
-    </svg>
-    <div class="winbooks" id="winbooks"></div>
-    <a id="poster" href="https://ainjection.github.io/halloween-books/?src=gentle-window" aria-label="The Halloween Shelf is open"><span><b>Halloween</b>Shelf is open!</span></a>
-  </div>
-
-  <svg id="lamp" viewBox="0 0 70 420" aria-hidden="true"><rect x="31" y="60" width="8" height="360" fill="#2c3a38"/><rect x="18" y="400" width="34" height="20" fill="#2c3a38"/><path d="M15 60 L55 60 L48 20 L22 20Z" fill="#2c3a38"/><rect x="22" y="26" width="26" height="30" fill="#fff0b3" id="lampglass"/><path d="M20 20 L35 6 L50 20Z" fill="#2c3a38"/></svg>
-  <div id="kerb"></div>
-  <div id="pavement"></div>
-  <div id="walkers"></div>
-
-  <div class="copy">
-    <div class="kicker">Welcome in</div>
-    <h1>Gentle books for <em>little ones</em> and <em>golden years</em></h1>
-    <p>Colouring books, bedtime stories, handwriting help, puzzles and gentle exercise. Every book made with care: big friendly pages and zero stress.</p>
-    <a class="cta" href="#little">Step inside</a><a class="cta alt" href="#little">Colour a page</a>
-  </div>
-  <div class="hint">Say hello to the books on the pavement</div>
-  <button class="hog" type="button" aria-label="A hidden baby hedgehog" style="left:71%;top:55%"></button>
-</section>
-
-<!--SEC2-->
-<!-- ================= LITTLE ONES: the nursery at night ================= -->
-<section class="nursery" id="little" aria-label="Little ones: colouring and bedtime stories">
-  <div class="sec-head">
-    <div class="kicker light">Little ones</div>
-    <h2>Colouring and <em>bedtime stories</em></h2>
-    <p>Bold, easy colouring pages with thick lines for small hands, and gentle stories for the last ten minutes of the day. Try colouring a real page below.</p>
-  </div>
-  <div class="nursery-grid">
-    <div class="room" id="room">
-      <div class="nwindow"><div class="nmoon"></div><div id="nstars"></div><div id="lstar" title="The Little Star"></div></div>
-      <svg id="lights" class="abs" viewBox="0 0 700 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q175 70 350 20 T700 14" stroke="#3b4a52" stroke-width="3" fill="none"/></svg>
-      <div id="bulbs"></div>
-      <div id="mobile" aria-hidden="true"><div class="mstring"></div><div class="marm"></div></div>
-      <button class="musicbox" id="musicbox" type="button" aria-label="Play the music box">
-        <svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="56" rx="8" fill="#e08a8a" stroke="#8a3f3f" stroke-width="4"/><rect x="10" y="30" width="100" height="18" rx="6" fill="#f2b3b3" stroke="#8a3f3f" stroke-width="4"/><circle cx="60" cy="68" r="12" fill="#fac846" stroke="#8a6a1a" stroke-width="3"/><g id="mbkey"><rect x="104" y="58" width="16" height="6" fill="#8a6a1a"/><rect x="116" y="50" width="6" height="22" rx="3" fill="#8a6a1a"/></g></svg>
-        <span>Music box</span></button>
-      <div id="beds"></div>
-      <button class="hog" type="button" aria-label="A hidden baby hedgehog" style="left:6%;bottom:6%"></button>
-    </div>
-
-    <div class="colour">
-      <div class="colour-head"><h3>Colour a real page</h3><span>Tap a colour, then tap the picture</span></div>
-      <div class="canvas-wrap"><canvas id="cpage" width="800" height="800" aria-label="Colouring page"></canvas></div>
-      <div class="palette" id="palette" role="group" aria-label="Colours"></div>
-      <div class="picker" id="picker" role="group" aria-label="Choose a page"></div>
-      <div class="colour-foot"><button class="soft" id="cclear" type="button">Start again</button><a class="soft" id="cbook" href="https://www.amazon.com/dp/B0H4C8BW8Z?tag=gentlebooksho-20" target="_blank" rel="noopener">Get the whole book</a></div>
-    </div>
-  </div>
-
-  <div class="shelf-title light">Bold and easy colouring</div>
-  <div class="shelf dark" data-books="capybara,axolotl,axolotls-bold-easy,redpanda,hedgehog,sea-otter,animal-football"></div>
-  <div class="shelf-title light">Bedtime stories</div>
-  <div class="shelf dark" data-books="advent-doors,goodnight-capybara,little-star,alien-in-my-shed,lonely-badger,jackdaw,mole-worms"></div>
-</section>
-
-<!-- ================= CURIOUS KIDS ================= -->
-<section class="curious" id="curious" aria-label="Curious kids">
-  <div class="sec-head">
-    <div class="kicker">Curious kids</div>
-    <h2>A thousand questions, <em>one answer at a time</em></h2>
-    <p>Real questions from our Big Books of Why, answered in plain words a child can repeat at the dinner table. Tap a card to flip it.</p>
-  </div>
-  <div class="cur-stage">
-    <div class="bigbook" id="bigbook" aria-hidden="true">
-      <svg viewBox="0 0 320 220"><path d="M160 40 Q90 10 20 30 V200 Q90 180 160 205Z" fill="#fffdf8" stroke="#105c64" stroke-width="6"/><path d="M160 40 Q230 10 300 30 V200 Q230 180 160 205Z" fill="#fffdf8" stroke="#105c64" stroke-width="6"/>
-        <g stroke="#c9d6d4" stroke-width="4"><path d="M40 60 Q90 48 140 62 M40 90 Q90 78 140 92 M40 120 Q90 108 140 122 M180 62 Q230 48 280 60 M180 92 Q230 78 280 90 M180 122 Q230 108 280 120"/></g>
-        <path d="M160 40 V205" stroke="#105c64" stroke-width="6"/></svg>
-      <div id="qmarks"></div>
-    </div>
-    <div class="qgrid" id="qgrid"></div>
-    <button class="soft deal" id="deal" type="button">Deal new questions</button>
-    <button class="hog" type="button" aria-label="A hidden baby hedgehog" style="right:3%;top:8%"></button>
-  </div>
-  <div class="shelf-title">The Big Books of Why</div>
-  <div class="shelf" data-books="big-book-of-why,gross-book-of-why,big-book-of-why-curious-kids,big-book-of-what-if,big-book-of-why-little-ones,bug-facts"></div>
-</section>
-
-<!-- ================= HANDWRITING ================= -->
-<section class="learning" id="learning" aria-label="Handwriting and learning">
-  <div class="sec-head">
-    <div class="kicker">Handwriting and learning</div>
-    <h2>Help for hands that <em>find writing hard</em></h2>
-    <p>Dysgraphia workbooks for kids, teens and high school, left-handed tracing, pre-writing warm-ups and a planner for busy ADHD brains. Have a go at tracing a letter.</p>
-  </div>
-  <div class="learn-grid">
-    <div class="notepad" aria-hidden="true">
-      <div class="npline" id="write1">Hello, friend!</div>
-      <div class="npline small" id="write2">Nice and slow...</div>
-      <svg id="pencil2" viewBox="0 0 200 40"><rect x="20" y="8" width="150" height="24" rx="4" fill="#fac846"/><rect x="150" y="8" width="26" height="24" fill="#e58aa0"/><path d="M20 8 L0 20 L20 32Z" fill="#f1d3a8"/><path d="M0 20 L7 16 L7 24Z" fill="#21302e"/></svg>
-    </div>
-    <div class="trace">
-      <div class="colour-head"><h3>Trace the letter</h3><span id="tracepct">Follow the dots</span></div>
-      <div class="trace-wrap"><canvas id="tcanvas" width="600" height="600" aria-label="Letter tracing pad"></canvas><div id="star" aria-hidden="true">&#9733;</div></div>
-      <div class="colour-foot"><button class="soft" id="tclear" type="button">Try again</button><button class="soft" id="tnext" type="button">Next letter</button></div>
-    </div>
-    <button class="hog" type="button" aria-label="A hidden baby hedgehog" style="left:1%;bottom:-2%"></button>
-  </div>
-  <div class="shelf-title">Handwriting, learning and focus</div>
-  <div class="shelf" data-books="dysgraphia-teens-vol2,dysgraphia-cursive-teens,dysgraphia-print-8-12,dysgraphia-quill-kids,dysgraphia-kids,dysgraphia-teens,dysgraphia-highschool,dysgraphia-cursive,readable-handwriting-adults,middle-school-grammar,left-handed-tracing,left-handed-handwriting,pre-writing-skills,adhd-5-minute-reset"></div>
-</section>
-
-<!-- ================= COLOURING NOOK ================= -->
-<section class="nook" id="nook" aria-label="Grown-up colouring and puzzles">
-  <div class="sec-head">
-    <div class="kicker light">The colouring nook</div>
-    <h2>Grown-up colouring, <em>a cup of tea</em> and a quiet hour</h2>
-    <p>Detailed grayscale pages where the shading does the hard work, colour-by-number mysteries and seek-and-find puzzles. Move over the page to see what a little colour does.</p>
-  </div>
-  <div class="nook-grid">
-    <div class="nook-scene" aria-hidden="true">
-      <div class="lampglow"></div>
-      <svg viewBox="0 0 420 360" class="chair"><path d="M60 120 Q60 40 210 40 Q360 40 360 120 V250 H60Z" fill="#105c64"/><rect x="30" y="170" width="70" height="140" rx="30" fill="#0b454c"/><rect x="320" y="170" width="70" height="140" rx="30" fill="#0b454c"/><rect x="80" y="220" width="260" height="70" rx="22" fill="#137079"/><rect x="70" y="300" width="20" height="50" fill="#5a3a20"/><rect x="330" y="300" width="20" height="50" fill="#5a3a20"/></svg>
-      <svg viewBox="0 0 120 140" class="tea"><g id="steam" stroke="#fffdf8" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"><path d="M40 40 Q30 25 40 10"/><path d="M60 40 Q50 25 60 10"/><path d="M80 40 Q70 25 80 10"/></g><path d="M20 50 H100 V110 Q100 130 60 130 Q20 130 20 110Z" fill="#f08c34"/><path d="M100 64 Q122 64 122 84 Q122 102 100 102" stroke="#f08c34" stroke-width="10" fill="none"/></svg>
-    </div>
-    <div class="brushpage" id="brushpage">
-      <img src="assets/samples/into-the-wild/3.jpg" alt="Grayscale colouring page from Into the Wild">
-      <div class="tint" aria-hidden="true"></div>
-      <span class="tip">Hover to add a little colour</span>
-    </div>
-  </div>
-  <div class="shelf-title light">Detailed grayscale colouring</div>
-  <div class="shelf dark" data-books="into-the-wild,mythic-kingdoms,christmas-grayscale-vol1,christmas-grayscale-vol2,christmas-grayscale-complete,halloween-grayscale-vol1,halloween-grayscale-vol2,halloween-grayscale-complete"></div>
-  <div class="shelf-title light">Puzzles and activity books</div>
-  <div class="shelf dark" data-books="no-word-list,halloween-pocket-sudoku,dogs-mystery-mosaics,summer-seek-and-find,christmas-seek-and-find,halloween-seek-and-find,halloween-mosaics-complete,halloween-word-search-easy,halloween-word-search-hard"></div>
-  <!-- WHAT YOU'LL NEED (Amazon Associates) -->
-  <div class="shelf-title light" id="kit">What you'll need for grayscale pages</div>
-  <div class="kitwrap">
-    <p class="kitlead">Grayscale pages want soft, see-through colour laid gently over the printed shading; ordinary pencils make them look flat. Five things that fix that, and <a href="https://ainjection.github.io/halloween-books/best-pencils-for-grayscale-coloring.html">a short guide to why</a>.</p>
-    <div class="kit">
-      <a class="kitem" href="https://www.amazon.com/dp/B00006IEEV?tag=gentlebooksho-20" target="_blank" rel="noopener sponsored"><img src="assets/kit/kit-pencils-48.jpg" alt="Open tin of soft coloured pencils on a grayscale pumpkin page" loading="lazy" width="640" height="640"><span class="kpick">Main set</span><strong>Prismacolor Premier, 48</strong><small>Soft, creamy, blends over the grey in one pass.</small></a>
-      <a class="kitem" href="https://www.amazon.com/dp/B07Q47C1WD?tag=gentlebooksho-20" target="_blank" rel="noopener sponsored"><img src="assets/kit/kit-pencils-72.jpg" alt="Box of 72 coloured pencils, one drawing a fine line on a lace page" loading="lazy" width="640" height="640"><span class="kpick">Budget set</span><strong>Staedtler 146C, 72</strong><small>Harder lead, crisp detail, fewer snapped tips.</small></a>
-      <a class="kitem" href="https://www.amazon.com/dp/B00006RVSF?tag=gentlebooksho-20" target="_blank" rel="noopener sponsored"><img src="assets/kit/kit-blender.jpg" alt="Colourless blender pencil smoothing orange shading on a pumpkin" loading="lazy" width="640" height="640"><span class="kpick">Secret weapon</span><strong>Colorless blender, 12</strong><small>Melts strokes together so the page looks painted.</small></a>
-      <a class="kitem" href="https://www.amazon.com/dp/B004ZDL0K2?tag=gentlebooksho-20" target="_blank" rel="noopener sponsored"><img src="assets/kit/kit-sharpener.jpg" alt="Two-hole sharpener, sharpened pencil and shavings on a haunted house page" loading="lazy" width="640" height="640"><span class="kpick">Small essential</span><strong>Two-hole sharpener</strong><small>A long point for edges, a blunt one for shading.</small></a>
-      <a class="kitem" href="https://www.amazon.com/dp/B01HCWOZTA?tag=gentlebooksho-20" target="_blank" rel="noopener sponsored"><img src="assets/kit/kit-case.jpg" alt="Open 72-slot pencil case beside a witch colouring page" loading="lazy" width="640" height="640"><span class="kpick">Keep them in order</span><strong>72-slot pencil case</strong><small>A set you can see is a set you use.</small></a>
-    </div>
-    <p class="kitnote">Links go to Amazon. As an Amazon Associate we earn from qualifying purchases.</p>
-  </div>
-</section>
-
-<!-- ================= GOLDEN YEARS ================= -->
-<section class="golden" id="golden" aria-label="Golden years">
-  <div class="sec-head">
-    <div class="kicker">Golden years</div>
-    <h2>Gentle exercise, big-print puzzles and <em>happy memories</em></h2>
-    <p>Chair Tai Chi and sciatica relief you can do sitting down, calm puzzles in large print, and "Born in" books full of the things you'll never forget.</p>
-  </div>
-  <div class="gold-grid">
-    <div class="parlour">
-      <div class="exercise"><svg viewBox="0 0 300 300" id="figure" aria-label="A seated figure doing a chair exercise">
-        <rect x="80" y="170" width="140" height="18" rx="6" fill="#8a5a36"/><rect x="200" y="80" width="18" height="100" rx="6" fill="#8a5a36"/><rect x="90" y="186" width="12" height="90" fill="#8a5a36"/><rect x="198" y="186" width="12" height="90" fill="#8a5a36"/>
-        <g stroke="#105c64" stroke-width="16" stroke-linecap="round" fill="none"><path id="torso" d="M170 170 L170 95"/><path id="armL" d="M170 105 L130 140"/><path id="armR" d="M170 105 L210 140"/><path id="thigh" d="M170 170 L115 172"/><path id="shin" d="M115 172 L112 245"/></g>
-        <circle id="headc" cx="170" cy="72" r="20" fill="#f2d3a6" stroke="#105c64" stroke-width="5"/></svg>
-        <div class="excap"><b id="exname">Seated arm raise</b><span>From Chair Tai Chi for Seniors</span></div></div>
-      <div class="cat" id="gcat" aria-label="A sleeping cat. Hover to hear it purr." role="img"><svg viewBox="0 0 160 90"><ellipse cx="80" cy="74" rx="78" ry="14" fill="#f08c34" opacity=".5"/><path d="M20 70 Q20 36 70 34 Q120 30 136 56 Q142 70 124 72 Z" fill="#5f4b3a"/><path d="M120 44 L126 26 L134 42Z M136 50 L146 36 L146 54Z" fill="#5f4b3a"/><path d="M122 56 Q126 60 130 56 M134 58 Q138 62 142 58" stroke="#fac846" stroke-width="2.5" fill="none"/><path d="M22 66 Q2 60 10 44" stroke="#5f4b3a" stroke-width="8" fill="none" stroke-linecap="round"/></svg><span class="zz">purr...</span></div>
-      <svg class="gclock" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#fffdf8" stroke="#8a5a36" stroke-width="8"/><line id="gmin" x1="60" y1="60" x2="60" y2="18" stroke="#21302e" stroke-width="5" stroke-linecap="round"/><line id="ghour" x1="60" y1="60" x2="86" y2="60" stroke="#21302e" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="60" r="5" fill="#f08c34"/></svg>
-      <button class="hog" type="button" aria-label="A hidden baby hedgehog" style="left:44%;bottom:3%"></button>
-    </div>
-    <div class="dial">
-      <div class="colour-head"><h3>The time machine</h3><span>Pick the year you were born</span></div>
-      <div class="dialrow">
-        <div class="dialface"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fffdf8" stroke="#105c64" stroke-width="8"/><g id="needle"><path d="M100 100 L100 24" stroke="#f08c34" stroke-width="8" stroke-linecap="round"/></g><circle cx="100" cy="100" r="12" fill="#105c64"/></svg>
-          <div class="years" id="years"></div></div>
-        <a class="bornbook" id="bornbook" href="https://www.amazon.com/dp/B0HJ2PXK3N?tag=gentlebooksho-20" target="_blank" rel="noopener"><img id="bornimg" src="assets/born-1951.jpg" alt="Born in 1951 book cover"><span id="borntxt">Born in 1951: 101 Things You Will Never Forget</span></a>
-      </div>
-    </div>
-  </div>
-  <div class="shelf-title">Gentle exercise and care</div>
-  <div class="shelf" data-books="chair-tai-chi,sciatica-relief,dementia,memory-activity,puzzles"></div>
-  <div class="shelf-title">Birthday and gift books</div>
-  <div class="shelf" data-books="women-1977,women-1946,women-1967,women-1957,women-1951,born-1951,born-1956,born-1960,born-1966"></div>
-</section>
-
-<!-- ================= MYSTERY ROOM (whodunit logic puzzles) ================= -->
-<section class="mystery" id="mystery" aria-label="Mystery puzzles for grown-ups">
-  <div class="pin">
-    <div>
-      <div class="kicker">For grown-ups</div>
-      <h2>The <em>Mystery Room</em></h2>
-      <p>Whodunit logic puzzles you solve with a pencil. Each case is a painted floor plan and one true statement from every suspect. Place everyone in the right square, and whoever shares a room with the body is the killer.</p>
-      <p>No guessing and nothing gory. Every case has exactly one answer, with hints and full solutions at the back.</p>
-      <a class="cta" href="books/whodunit-cozy-village.html">Look inside the first book</a>
-    </div>
-    <div>
-      <video controls playsinline preload="none" poster="assets/video/whodunit-how-to-solve.jpg"><source src="assets/video/whodunit-how-to-solve.mp4" type="video/mp4" /></video>
-      <div class="vcap">Watch how to solve a case, step by step</div>
-    </div>
-  </div>
-  <div class="shelf-title light">Whodunit logic puzzles</div>
-  <div class="shelf dark" data-books="records-dont-lie,whodunit-naughty-list,whodunit-cozy-village"></div>
-</section>
-
-<!-- ================= POETRY (Janice Kingsley) ================= -->
-<section class="poetry" id="poetry" aria-label="Poetry by Janice Kingsley">
-  <div class="pin">
-    <div>
-      <div class="kicker">For grown-ups</div>
-      <h2>Gentle poems by <em>Janice Kingsley</em></h2>
-      <p>Short, honest poems for grief, heartbreak and love, with soft watercolour paintings throughout. Read one at the kettle, or a chapter on a long night.</p>
-      <a class="cta" href="https://ainjection.github.io/janice-kingsley/?src=gentle-poetry">Visit Janice's poetry page</a><a class="cta" href="books/where-you-are-now.html" style="margin-top:12px;background:#a06a5e;color:#fff">Where You Are Now, new on Amazon</a>
-    </div>
-    <a class="pfan" href="https://ainjection.github.io/janice-kingsley/?src=gentle-poetry-books" aria-label="Janice Kingsley's poetry books">
-      <img src="https://ainjection.github.io/janice-kingsley/assets/cover-where-you-are-now.jpg" alt="Where You Are Now cover" loading="lazy" style="left:6%;top:10%;transform:rotate(-8deg)">
-      <img src="https://ainjection.github.io/janice-kingsley/assets/cover-still-learning-to-leave.jpg" alt="Still Learning to Leave cover" loading="lazy" style="left:31%;top:4%;transform:rotate(3deg);z-index:2">
-      <img src="https://ainjection.github.io/janice-kingsley/assets/cover-you-still-give-me-butterflies.jpg" alt="You Still Give Me Butterflies cover" loading="lazy" style="left:56%;top:26%;width:34%;transform:rotate(9deg)">
-    </a>
-  </div>
-</section>
-
-<!-- ================= SEASONAL: HALLOWEEN ================= -->
-<section class="season" id="season" aria-label="Halloween">
-  <div class="smoon"></div>
-  <div id="sghosts"></div>
-  <div class="season-inner">
-    <div class="sec-head">
-      <div class="kicker">This season</div>
-      <h2>The <em>Halloween Shelf</em> is open</h2>
-      <p>Spooky, never scary: colouring, hidden pictures, colour-by-number mysteries and big-print word searches, with ghosts, a singing vampire and a very lonely Frankenstein.</p>
-      <a class="cta" href="https://ainjection.github.io/halloween-books/?src=gentle-season">Enter the Halloween Shelf</a>
-    </div>
-    <div class="scar"><div class="sring" id="sring"></div></div>
-  </div>
-  <div class="xmas">
-    <div class="shelf-title light">The Christmas Shelf is open too <a class="cta" style="margin-left:14px;font-family:var(--body);font-size:1rem;vertical-align:middle;background:#d7263d" href="https://ainjection.github.io/christmas-books/?src=gentle-season">Visit the Christmas Shelf</a></div>
-    <div class="shelf dark" data-books="advent-doors,christmas-seek-and-find,christmas-grayscale-vol1,christmas-grayscale-vol2,christmas-grayscale-complete"></div>
-  </div>
-</section>
-
-<footer class="foot">
-  <div class="foot-inner">
-    <div><div class="brand2">The Gentle Bookshop</div><p>Gentle books for little ones and golden years. Book links go to Amazon.</p></div>
-    <div class="flinks"><a href="https://amazon.com/author/thegentlebookshop" target="_blank" rel="noopener">All our books on Amazon</a><a href="about.html">About</a><a href="https://www.youtube.com/@TheGentleBookshop" target="_blank" rel="noopener">YouTube</a><a href="bonus.html">Bonus pictures</a><a href="https://ainjection.github.io/halloween-books/?src=gentle-footer">The Halloween Shelf</a><a href="https://ainjection.github.io/janice-kingsley/?src=gentle-footer">Poetry by Janice Kingsley</a><a href="https://ainjection.github.io/christmas-books/?src=gentle-footer">The Christmas Shelf</a><a href="#top">Back to the shop door</a></div>
-  </div>
-<p class="amzn-disclosure" style="font-size:12px;opacity:.7;margin:18px 0 0">As an Amazon Associate I earn from qualifying purchases.</p></footer>
-
-<div class="prize" id="prize" hidden><div class="pbox" role="dialog" aria-modal="true" aria-labelledby="ptitle">
-  <h3 id="ptitle">You found all 5 baby hedgehogs!</h3><p>Sharp eyes. The whole family of hedgehogs is back together, and they'd love you to meet their big sister.</p>
-  <a class="cta" href="https://www.amazon.com/dp/B0H4LQ5VT8?tag=gentlebooksho-20" target="_blank" rel="noopener">See the Hedgehog book</a>
-  <p><button class="soft" id="pclose" type="button">Back to the shop</button></p></div></div>
-
-
-
-<script>
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const street = $('.street');
-
-  // ---------- sound: generated in the browser, silent until the visitor chooses ----------
-  const Snd = (() => {
-    let ctx, master, on = false;
-    const init = () => { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination); };
-    const tone = (f0, f1, dur, type = 'sine', vol = .25, delay = 0) => { if (!on) return; const t = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + dur);
-      o.connect(g).connect(master); o.start(t); o.stop(t + dur + .05); };
-    const bell = () => { [2093, 2637, 3136].forEach((f, i) => tone(f, f * .98, 1.2, 'sine', .12, i * .09)); tone(1568, 1560, 1.4, 'triangle', .08); };
-    const voices = {
-      capybara: () => { tone(520, 700, .12, 'square', .08); tone(700, 520, .14, 'square', .08, .14); },
-      axolotl: () => { tone(900, 1500, .1, 'sine', .2); tone(1500, 1100, .12, 'sine', .15, .12); },
-      redpanda: () => { tone(1200, 1800, .08, 'triangle', .15); tone(1800, 1300, .08, 'triangle', .15, .1); tone(1300, 1900, .08, 'triangle', .15, .2); },
-      otter: () => { [0, .09, .18, .27].forEach((d, i) => tone(900 + i * 120, 1300 + i * 120, .07, 'sine', .15, d)); },
-      hedgehog: () => { tone(1600, 2400, .05, 'sine', .15); tone(1700, 2500, .05, 'sine', .15, .08); },
-      badger: () => { tone(220, 160, .25, 'sawtooth', .07); tone(260, 180, .2, 'sawtooth', .06, .22); },
-      pop: () => tone(520, 1400, .12, 'sine', .2),
-    };
-    const yawn = () => { tone(420, 240, .7, 'sawtooth', .04); tone(330, 190, .65, 'sine', .14, .05); };
-    const burp = () => { tone(140, 70, .35, 'sawtooth', .12); tone(110, 60, .3, 'square', .05, .05); };
-    const tick = () => { tone(2400, 2000, .03, 'square', .06); tone(1800, 1500, .03, 'square', .05, .5); };
-    const purr = () => { if (!on) return; const t = ctx.currentTime, o = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), g = ctx.createGain();
-      o.type = 'sawtooth'; o.frequency.value = 55; lfo.frequency.value = 24; lg.gain.value = .5; lfo.connect(lg).connect(g.gain); g.gain.value = .05;
-      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 400; o.connect(f).connect(g).connect(master); o.start(t); lfo.start(t); o.stop(t + 1.6); lfo.stop(t + 1.6); };
-    const chime = (f, delay, dur) => { tone(f, f * .998, dur, 'sine', .16, delay); tone(f * 2, f * 2, dur * .5, 'sine', .05, delay); };
-    return { toggle() { if (!ctx) init(); on = !on; if (ctx.state === 'suspended') ctx.resume(); master.gain.setTargetAtTime(on ? .8 : 0, ctx.currentTime, .1); return on; }, isOn: () => on, bell, voices, yawn, chime, burp, tick, purr };
-  })();
-  const snd = $('#sound'); let chose = false;
-  const setUI = on => { snd.setAttribute('aria-pressed', on); snd.querySelector('b').textContent = on ? 'on' : 'off'; };
-  snd.addEventListener('click', () => { chose = true; setUI(Snd.toggle()); if (Snd.isOn()) Snd.bell(); });
-  addEventListener('pointerdown', e => { if (!chose && !e.target.closest('#sound')) { chose = true; setUI(Snd.toggle()); setTimeout(Snd.bell, 60); } }, { once: true });
-  window.GentleSound = { isOn: Snd.isOn, voices: Snd.voices, yawn: Snd.yawn, chime: Snd.chime, bell: Snd.bell, burp: Snd.burp, tick: Snd.tick, purr: Snd.purr, turnOn: () => { chose = true; if (!Snd.isOn()) setUI(Snd.toggle()); } };
-
-  // ---------- window display ----------
-  ['goodnight-capybara', 'big-book-of-why-little-ones', 'chair-tai-chi', 'little-star', 'dysgraphia-kids'].forEach((c, i) => {
-    const im = document.createElement('img'); im.src = `assets/${c}.jpg`; im.alt = ''; im.style.transform = `rotate(${[-4, 2, -1, 3, -3][i]}deg)`; $('#winbooks').appendChild(im); });
-
-  // ---------- the animal books walking along the pavement ----------
-  const CAST = [
-    ['capybara', 'B0H4C8BW8Z', 'Wheek!'], ['axolotl', 'B0H4RNT1M8', 'Blub blub!'], ['redpanda', 'B0H4R6WCTP', 'Squee!'],
-    ['sea-otter', 'B0H4ZRFMYK', 'Hee hee!'], ['hedgehog', 'B0H4LQ5VT8', 'Snuffle!'], ['badger', 'B0H4MF22M4', 'Hrmph!']];
-  const voiceKey = { capybara: 'capybara', axolotl: 'axolotl', redpanda: 'redpanda', 'sea-otter': 'otter', hedgehog: 'hedgehog', badger: 'badger' };
-  const walkers = CAST.map(([slug, asin, says], i) => {
-    const a = document.createElement('a'); a.className = 'wb'; a.href = `https://www.amazon.com/dp/${asin}?tag=gentlebooksho-20`; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', `${slug} book on Amazon`);
-    a.innerHTML = `<span class="say">${says}</span>
-      <svg class="legs" viewBox="0 0 120 70"><g class="lL"><path d="M40 0 V50" stroke="#21302e" stroke-width="8" stroke-linecap="round"/><ellipse cx="34" cy="56" rx="17" ry="9" fill="#f08c34"/></g><g class="lR"><path d="M80 0 V50" stroke="#21302e" stroke-width="8" stroke-linecap="round"/><ellipse cx="86" cy="56" rx="17" ry="9" fill="#f08c34"/></g></svg>
-      <div class="cv"><img src="assets/${slug === 'badger' ? 'badger' : slug}.jpg" alt=""></div>
-      <svg class="eyes" viewBox="0 0 120 42"><g class="eo"><ellipse cx="41" cy="22" rx="13" ry="15" fill="#fff" stroke="#21302e" stroke-width="3"/><ellipse cx="79" cy="22" rx="13" ry="15" fill="#fff" stroke="#21302e" stroke-width="3"/><circle class="p" cx="44" cy="25" r="6" fill="#21302e"/><circle class="p" cx="82" cy="25" r="6" fill="#21302e"/></g><g class="ec" style="opacity:0"><path d="M29 24 Q41 32 53 24 M67 24 Q79 32 91 24" stroke="#21302e" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>
-      <svg class="arms" viewBox="0 0 192 86"><g class="aL"><path d="M38 6 Q14 30 8 52" stroke="#21302e" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="8" cy="55" r="9" fill="#fff" stroke="#21302e" stroke-width="3"/></g><g class="aR"><path d="M154 6 Q178 30 184 52" stroke="#21302e" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="184" cy="55" r="9" fill="#fff" stroke="#21302e" stroke-width="3"/></g></svg>`;
-    $('#walkers').appendChild(a);
-    a.lL = a.querySelector('.lL'); a.lR = a.querySelector('.lR'); a.aL = a.querySelector('.aL'); a.aR = a.querySelector('.aR'); a.eo = a.querySelector('.eo'); a.ec = a.querySelector('.ec');
-    [a.lL, a.lR, a.aL, a.aR].forEach(g => g.style.transformBox = 'fill-box'); a.lL.style.transformOrigin = a.lR.style.transformOrigin = 'center top'; a.aL.style.transformOrigin = 'right top'; a.aR.style.transformOrigin = 'left top';
-    a.dir = i % 2 ? -1 : 1; a.speed = 38 + i * 7; a.off = i * 260; a.wave = 0;
-    a.addEventListener('pointerenter', () => { a.classList.add('talk'); a.wave = performance.now(); if (Snd.isOn()) Snd.voices[voiceKey[slug]](); });
-    a.addEventListener('pointerleave', () => a.classList.remove('talk'));
-    return a;
-  });
-
-  // ---------- falling autumn leaves ----------
-  const LEAF = c => `<svg viewBox="0 0 30 30" width="100%"><path d="M15 2 C24 8 28 18 15 28 C2 18 6 8 15 2Z" fill="${c}"/><path d="M15 4 V27" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/></svg>`;
-  const leaves = [...Array(14)].map((_, i) => { const l = document.createElement('div'); l.className = 'leaf'; l.innerHTML = LEAF(['#e0772c', '#c9542a', '#e3a13a', '#b8651f'][i % 4]); street.appendChild(l);
-    return { el: l, x: Math.random(), speed: .35 + Math.random() * .5, sway: 20 + Math.random() * 40, ph: Math.random() * 6.28, rot: Math.random() * 360, size: .7 + Math.random() * .7 }; });
-  // birds
-  const birds = [...Array(3)].map((_, i) => { const b = document.createElement('div'); b.className = 'bird'; b.innerHTML = '<svg viewBox="0 0 30 12"><path class="bw" d="M0 8 Q7 0 15 8 Q23 0 30 8" stroke="#6b4a3a" stroke-width="2.4" fill="none"/></svg>'; street.appendChild(b); return { el: b, off: i * 90 }; });
-
-  function tick(now) {
-    const t = now / 1000, W = street.clientWidth, H = street.clientHeight;
-    const baseY = H * .79 - 150, step = Math.sin(t * Math.PI * 2 * 1.4);
-    walkers.forEach((a, i) => {
-      const span = W + 300; let x = ((t * a.speed + a.off) % span) - 150; if (a.dir < 0) x = W - x - 120;
-      const talking = a.classList.contains('talk');
-      const waveA = talking ? 60 + Math.sin(t * 12) * 50 : 20 + step * 18;
-      const s = Math.min(1, W / 900) * .72;
-      a.style.transform = `translate(${x}px,${baseY - Math.abs(Math.sin(t * Math.PI * 2 * 1.4 + i)) * 8 + (i % 3) * 14}px) scale(${s})`;
-      a.lL.style.transform = `rotate(${step * 20}deg)`; a.lR.style.transform = `rotate(${-step * 20}deg)`;
-      a.aL.style.transform = `rotate(${waveA}deg)`; a.aR.style.transform = `rotate(${-(20 + step * 18)}deg)`;
-      const blink = Math.sin(t * 1.6 + i * 1.9) > .985; a.eo.style.opacity = blink ? 0 : 1; a.ec.style.opacity = blink ? 1 : 0;
-    });
-    leaves.forEach(l => { const y = ((t * 60 * l.speed + l.ph * 160) % (H + 80)) - 40;
-      l.el.style.transform = `translate(${l.x * W + Math.sin(t + l.ph) * l.sway}px,${y}px) rotate(${l.rot + t * 90 * l.speed}deg) scale(${l.size})`; });
-    birds.forEach((b, i) => { const x = ((t * 55 + b.off) % (W + 200)) - 100; b.el.style.transform = `translate(${x}px,${H * .16 + i * 26 + Math.sin(t * 2 + i) * 10}px)`;
-      b.el.querySelector('.bw').setAttribute('d', Math.sin(t * 9 + i) > 0 ? 'M0 8 Q7 0 15 8 Q23 0 30 8' : 'M0 4 Q7 10 15 8 Q23 10 30 4'); });
-    $('#bell').setAttribute('transform', `rotate(${Math.sin(t * 3) * (ring > now ? 18 : 0)} 495 262)`);
-    if (!reduce) requestAnimationFrame(tick);
-  }
-  let ring = 0;
-  $('#shop').addEventListener('pointerenter', () => { ring = performance.now() + 1200; if (Snd.isOn()) Snd.bell(); });
-  requestAnimationFrame(tick);
-
-  // ---------- hidden baby hedgehogs ----------
-  const HOG = '<svg viewBox="0 0 60 44" width="100%"><path d="M6 36 Q4 12 30 8 Q52 8 56 30 Q58 40 48 40 H12 Q6 40 6 36Z" fill="#8a5a36"/><g stroke="#5a3a20" stroke-width="3" stroke-linecap="round"><path d="M14 16 L10 8 M22 11 L20 2 M31 9 L32 0 M40 11 L45 3 M48 17 L55 11"/></g><ellipse cx="48" cy="32" rx="10" ry="8" fill="#f2d3a6"/><circle cx="50" cy="29" r="2.4" fill="#21302e"/><circle cx="57" cy="33" r="2.6" fill="#21302e"/></svg>';
-  const hogs = $$('.hog'); let found = 0;
-  hogs.forEach(h => { h.innerHTML = HOG; h.addEventListener('click', () => { h.classList.add('got'); found++; $('#hcount').textContent = `${found}/5`; if (Snd.isOn()) Snd.voices.hedgehog(); if (found === 5) setTimeout(() => { const pz = document.getElementById('prize'); if (pz) { pz.hidden = false; document.getElementById('pclose').focus(); } }, 600); }); });
-})();
-</script>
-<script>window.GENTLE_QA = [{"q": "Why do I feel dizzy when I spin around?", "a": "Spinning swirls tiny liquid inside your ears that helps you balance. When you stop, it keeps swirling for a moment, so the world seems to spin too.", "book": "big-book-of-why-little-ones"}, {"q": "Why is everyone's fingerprint different?", "a": "The tiny ridges on your fingertips grow in a one of a kind swirl, so nobody in the world has ones exactly like yours.", "book": "big-book-of-why-little-ones"}, {"q": "Why do some people have freckles?", "a": "Freckles are tiny brown dots where a bit more of your skin's own colour has gathered. Sunshine can make them a little darker or make more appear.", "book": "big-book-of-why-little-ones"}, {"q": "Why do I have eyelashes?", "a": "Eyelashes are like tiny fences that catch dust before it reaches your eyes. They also blink shut fast to protect your eyes from anything flying towards them.", "book": "big-book-of-why-little-ones"}, {"q": "Why does everyone's voice sound different?", "a": "Your voice box, throat and mouth are shaped just a little differently from everyone else's. That special shape gives your voice its very own sound.", "book": "big-book-of-why-little-ones"}, {"q": "Why do I get butterflies in my tummy?", "a": "A nervous or excited feeling sends a fluttery signal down to your tummy. It is not real butterflies, just your body reacting to a big feeling.", "book": "big-book-of-why-little-ones"}, {"q": "Why do we fart?", "a": "Every fart starts as gas inside your gut. Some of it is air you swallowed while eating, talking or gulping a fizzy drink.", "book": "gross-book-of-why"}, {"q": "Why does poo smell?", "a": "Poo is mostly water, plus leftover food, worn-out cells from inside you, and an enormous number of bacteria. Those bacteria are the reason for the smell.", "book": "gross-book-of-why"}];</script>
-<script>window.GENTLE_BOOKS = {"big-book-of-why": {"asin": "B0HJDYLGG1", "short": "The Curious Kid's Big Book of Why", "cover": "big-book-of-why.jpg"}, "big-book-of-why-curious-kids": {"asin": "B0HKDKKWJ2", "short": "The Big Book of Why for Curious Kids", "cover": "big-book-of-why-curious-kids.jpg"}, "big-book-of-what-if": {"asin": "B0HJND6SVK", "short": "The Big Book of What If? for Curious Kids", "cover": "big-book-of-what-if.jpg"}, "bug-facts": {"asin": "B0HJP8829L", "short": "500 Gross and Amazing Bug Facts (new)", "cover": "bug-facts.jpg"}, "halloween-grayscale-complete": {"asin": "B0HGVDWKP4", "short": "Halloween Grayscale: Complete Collection", "cover": "halloween-grayscale-complete.jpg"}, "dysgraphia-kids": {"asin": "B0H7B8ZMBN", "short": "Dysgraphia Workbook: Kids", "cover": "dysgraphia-kids.jpg"}, "gross-book-of-why": {"asin": "B0HHZTLVH3", "short": "The Curious Kid's Gross Book of Why", "cover": "gross-book-of-why.jpg"}, "halloween-grayscale-vol1": {"asin": "B0HGVBNKZS", "short": "Halloween Grayscale: Vol. 1", "cover": "halloween-grayscale-vol1.jpg"}, "halloween-grayscale-vol2": {"asin": "B0HGVLK1VQ", "short": "Halloween Grayscale: Vol. 2", "cover": "halloween-grayscale-vol2.jpg"}, "christmas-grayscale-vol1": {"asin": "B0HHSG215H", "short": "Christmas Grayscale: Vol. 1", "cover": "christmas-grayscale-vol1.jpg"}, "christmas-grayscale-vol2": {"asin": "B0HHSG2M4Q", "short": "Christmas Grayscale: Vol. 2", "cover": "christmas-grayscale-vol2.jpg"}, "christmas-grayscale-complete": {"asin": "B0HHBZK7S1", "short": "Christmas Grayscale: Complete Collection", "cover": "christmas-grayscale-complete.jpg"}, "into-the-wild": {"asin": "B0H5FKHMLF", "short": "Into the Wild", "cover": "into-the-wild.jpg"}, "mythic-kingdoms": {"asin": "B0H5JDBBHD", "short": "Mythic Kingdoms", "cover": "mythic-kingdoms.jpg"}, "dogs-mystery-mosaics": {"asin": "B0HH7G1D5P", "short": "100 Dogs Mystery Mosaics", "cover": "dogs-mystery-mosaics.jpg"}, "sea-otter": {"asin": "B0H4ZRFMYK", "short": "Cute Sea Otters", "cover": "sea-otter.jpg"}, "animal-football": {"asin": "B0H4VJ8SL4", "short": "Animal Football All-Stars", "cover": "animal-football.jpg"}, "axolotl": {"asin": "B0H4RNT1M8", "short": "Axolotl Bold & Easy", "cover": "axolotl.jpg"}, "axolotls-bold-easy": {"asin": "B0H6MPCHY9", "short": "Adorable Axolotls", "cover": "axolotls-bold-easy.jpg"}, "hedgehog": {"asin": "B0H4LQ5VT8", "short": "Hedgehog Bold & Easy", "cover": "hedgehog.jpg"}, "capybara": {"asin": "B0H4C8BW8Z", "short": "Capybara Bold & Easy", "cover": "capybara.jpg"}, "redpanda": {"asin": "B0H4R6WCTP", "short": "Red Panda Bold & Easy", "cover": "redpanda.jpg"}, "summer-seek-and-find": {"asin": "B0H7J76MVV", "short": "Summer Seek & Find", "cover": "summer-seek-and-find.jpg"}, "halloween-seek-and-find": {"asin": "B0H7JDLNMW", "short": "Halloween Seek & Find", "cover": "halloween-seek-and-find.jpg"}, "christmas-seek-and-find": {"asin": "B0H7MK2MWQ", "short": "Christmas Seek & Find", "cover": "christmas-seek-and-find.jpg"}, "dysgraphia-teens": {"asin": "B0H7D6LNHF", "short": "Dysgraphia Workbook: Teens", "cover": "dysgraphia-teens.jpg"}, "left-handed-tracing": {"asin": "B0H65D8H1N", "short": "Left-Handed Letter Tracing", "cover": "left-handed-tracing.jpg"}, "left-handed-handwriting": {"asin": "B0HGNPYQ7P", "short": "Left-Handed Handwriting Workbook", "cover": "left-handed-handwriting.jpg"}, "pre-writing-skills": {"asin": "B0HGMMBQSD", "short": "Pre-Writing Skills for Little Hands", "cover": "pre-writing-skills.jpg"}, "halloween-word-search-easy": {"asin": "B0HG5NLN8R", "short": "Halloween Word Search: Easy", "cover": "halloween-word-search-easy.jpg"}, "halloween-word-search-hard": {"asin": "B0HHXQ9NFH", "short": "Halloween Word Search: Hard", "cover": "halloween-word-search-hard.jpg"}, "born-1951": {"asin": "B0HJ2PXK3N", "short": "Born in 1951: 101 Things You Will Never Forget", "cover": "born-1951.jpg"}, "born-1956": {"asin": "B0HJC5LFYL", "short": "Born in 1956: 101 Things You Will Never Forget", "cover": "born-1956.jpg"}, "born-1960": {"asin": "B0HHY8LZFG", "short": "Born in 1960: 101 Things You Will Never Forget", "cover": "born-1960.jpg"}, "born-1966": {"asin": "B0HHTBDD9Q", "short": "Born in 1966: 101 Things You Will Never Forget", "cover": "born-1966.jpg"}, "puzzles": {"asin": "B0H4RZPM7P", "short": "Gentle Puzzles for Seniors", "cover": "puzzles.jpg"}, "little-star": {"asin": "B0H5SPVM93", "short": "The Little Star Who Couldn't Sleep", "cover": "little-star.jpg"}, "alien-in-my-shed": {"asin": "B0HHHSQNTF", "short": "The Alien I Found in My Shed", "cover": "alien-in-my-shed.jpg"}, "goodnight-capybara": {"asin": "B0H5711HFP", "short": "Goodnight, Little Capybara", "cover": "goodnight-capybara.jpg"}, "jackdaw": {"asin": "B0H4M75C14", "short": "The Jackdaw with a Broken Wing", "cover": "jackdaw.jpg"}, "mole-worms": {"asin": "B0H4ZTMHYN", "short": "The Mole Who Wouldn't Eat Worms", "cover": "mole-worms.jpg"}, "lonely-badger": {"asin": "B0H4MF22M4", "short": "The Lonely Badger", "cover": "badger.jpg"}, "dementia": {"asin": "B0H49JJR3T", "short": "The First 90 Days of Dementia Care", "cover": "dementia.jpg"}, "adhd-5-minute-reset": {"asin": "B0H4VPZDQL", "short": "The 5-Minute Reset", "cover": "adhd-5-minute-reset.jpg"}, "memory-activity": {"asin": "B0HJW8SJX1", "short": "Memory Lane Activity Book", "cover": "memory-activity.jpg"}, "big-book-of-why-little-ones": {"asin": "B0HKBW1Q8G", "short": "Big Book of Why for Little Ones", "cover": "big-book-of-why-little-ones.jpg"}, "halloween-mosaics-vol1": {"asin": "B0HKDV7FFW", "short": "Halloween Mystery Mosaics, Volume One", "cover": "halloween-mosaics-vol1.jpg"}, "halloween-mosaics-vol2": {"asin": "B0HKDD3VKC", "short": "Halloween Mystery Mosaics, Volume Two", "cover": "halloween-mosaics-vol2.jpg"}, "halloween-mosaics-complete": {"asin": "B0HKDCMRS1", "short": "Halloween Mystery Mosaics: The Complete Collection", "cover": "halloween-mosaics-complete.jpg"}, "chair-tai-chi": {"asin": "B0HKJ1QF7S", "short": "Chair Tai Chi for Seniors Over 60", "cover": "chair-tai-chi.jpg"}, "sciatica-relief": {"asin": "B0HKS8XR7X", "short": "Sciatica Relief for Seniors", "cover": "sciatica-relief.jpg"}, "dysgraphia-highschool": {"asin": "B0HJDKRRDH", "short": "Dysgraphia Workbook: High School", "cover": "dysgraphia-highschool.jpg"}, "dysgraphia-cursive": {"asin": "B0HJRP8S6F", "short": "Dysgraphia Workbook: Cursive", "cover": "dysgraphia-cursive.jpg"}, "halloween-pocket-sudoku": {"asin": "B0HL6G178R", "short": "Pocket Sudoku: Halloween Edition (new)", "cover": "halloween-pocket-sudoku.jpg"}, "women-1951": {"asin": "B0HMP5XJ88", "short": "Women Born in 1951: 101 Things Only She Remembers (new)", "cover": "women-1951.jpg"}, "whodunit-cozy-village": {"asin": "B0HNGPTYRK", "short": "Whodunit Puzzles for Adults: Cozy Village Murders", "cover": "whodunit-cozy-village.jpg"}, "whodunit-naughty-list": {"asin": "B0HNH15RH4", "short": "Whodunit Puzzles for Adults: The Naughty List Murders", "cover": "whodunit-naughty-list.jpg"}, "dysgraphia-print-8-12": {"asin": "B0HPMLLRM7", "url": "https://www.amazon.com/dp/B0HPMLLRM7", "short": "Dysgraphia Print Workbook: Ages 8-12", "cover": "dysgraphia-print-8-12.jpg"}, "dysgraphia-quill-kids": {"asin": "B0HMFRM1JQ", "url": "https://www.amazon.com/dp/B0HMFRM1JQ", "short": "Dysgraphia Workbook with Quill", "cover": "dysgraphia-quill-kids.jpg"}, "women-1957": {"asin": "B0HPY6ZY13", "short": "Women Born in 1957: 101 Things Only She Remembers (new)", "cover": "women-1957.jpg"}, "women-1967": {"asin": "B0HQBQ4S4W", "short": "Women Born in 1967: 101 Things Only She Remembers (new)", "cover": "women-1967.jpg"}, "where-you-are-now": {"asin": "B0HQ8KK2CW", "short": "Where You Are Now: Gentle Poems for Grief (new)", "cover": "where-you-are-now.jpg"}, "women-1946": {"asin": "B0HR7MP2PB", "short": "Women Born in 1946: 101 Things Only She Remembers (new)", "cover": "women-1946.jpg"}, "advent-doors": {"asin": "B0HR1LLB23", "short": "The Advent Doors: 24 Christmas Stories (new)", "cover": "advent-doors.jpg"}, "no-word-list": {"asin": "B0HRSWKV76", "short": "No Word List: 100 Trivia Puzzles for Clever Teens (new)", "cover": "no-word-list.jpg"}, "records-dont-lie": {"asin": "B0HRT1178V", "short": "Records Don't Lie: A Murder Mystery Puzzle Book (new)", "cover": "records-dont-lie.jpg"}, "dysgraphia-teens-vol2": {"asin": "B0HSLMSYYF", "url": "https://www.amazon.com/dp/B0HSLMSYYF", "short": "Dysgraphia Workbook: Teens Volume 2 (new)", "cover": "dysgraphia-teens-vol2.jpg"}, "dysgraphia-cursive-teens": {"asin": "B0HSLVS38H", "url": "https://www.amazon.com/dp/B0HSLVS38H", "short": "Dysgraphia Cursive: Teens (new)", "cover": "dysgraphia-cursive-teens.jpg"}, "readable-handwriting-adults": {"asin": "B0HTHNQYHN", "url": "https://www.amazon.com/dp/B0HTHNQYHN", "short": "Readable Handwriting for Adults (new)", "cover": "readable-handwriting-adults.jpg"}, "middle-school-grammar": {"asin": "B0HTKND531", "url": "https://www.amazon.com/dp/B0HTKND531", "short": "Middle School Grammar Workbook (new)", "cover": "middle-school-grammar.jpg"}, "women-1977": {"asin": "B0HVY7D4P2", "short": "Women Born in 1977: 101 Things Only She Remembers (new)", "cover": "women-1977.jpg"}};</script>
-<script>
-// ================= LITTLE ONES =================
-(() => {
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GS = window.GentleSound;
-
-  // ---------- book catalogue (shared by every shelf on the page) ----------
-  const BOOKS = window.GENTLE_BOOKS;
-  const EYES = '<svg viewBox="0 0 120 42"><ellipse cx="41" cy="22" rx="13" ry="15" fill="#fff" stroke="#21302e" stroke-width="3"/><ellipse cx="79" cy="22" rx="13" ry="15" fill="#fff" stroke="#21302e" stroke-width="3"/><circle cx="44" cy="25" r="6" fill="#21302e"/><circle cx="82" cy="25" r="6" fill="#21302e"/></svg>';
-  $$('.shelf[data-books]').forEach(sh => {
-    sh.innerHTML = sh.dataset.books.split(',').map(slug => { const b = BOOKS[slug]; if (!b) return '';
-      return `<div class="card"><a class="cvr cardlink" href="books/${slug}.html"><span class="peekeyes">${EYES}</span><img src="assets/${b.cover}" alt="${b.short} cover" loading="lazy"></a>
-        <h4><a href="books/${slug}.html">${b.short}</a></h4>
-        <div class="acts"><a class="buy" href="${b.url || 'https://www.amazon.com/dp/' + b.asin + '?tag=gentlebooksho-20'}" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/${slug}.html">Look inside</a></div></div>`; }).join('');
-  });
-  $$('.card').forEach(c => c.addEventListener('pointerenter', () => GS.isOn() && GS.voices.pop()));
-
-  // ---------- night sky, fairy lights, mobile ----------
-  const room = $('#room');
-  for (let i = 0; i < 40; i++) { const s = document.createElement('div'); s.className = 'nstar'; s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 80 + '%'; s.dataset.p = Math.random() * 6.28; $('#nstars').appendChild(s); }
-  const nstars = $$('.nstar');
-  const bulbs = [...Array(12)].map((_, i) => { const b = document.createElement('div'); b.className = 'bulb'; const x = (i + .5) / 12;
-    b.style.left = x * 100 + '%'; b.style.top = `calc(4% + ${(Math.sin(x * Math.PI * 1.1) * 30 + 14).toFixed(0)}px)`; b.style.color = ['#fac846', '#f08c34', '#9fd8e0', '#f2b3b3'][i % 4]; b.style.background = 'currentColor'; $('#bulbs').appendChild(b); return b; });
-  const MOBILE = ['#fac846', '#f2b3b3', '#9fd8e0', '#fcf7ec', '#f08c34'];
-  const mitems = MOBILE.map((c, i) => { const m = document.createElement('div'); m.className = 'mitem';
-    m.innerHTML = `<i></i><svg viewBox="0 0 40 40" width="34">${i % 2 ? `<path d="M20 2 L25 15 L38 15 L27 23 L31 37 L20 29 L9 37 L13 23 L2 15 L15 15Z" fill="${c}"/>` : `<path d="M28 4 A16 16 0 1 0 28 36 A12 12 0 1 1 28 4Z" fill="${c}"/>`}</svg>`; $('.marm').appendChild(m); return m; });
-  $('#lstar').innerHTML = '<svg viewBox="0 0 60 60"><path d="M30 3 L37 22 L57 22 L41 34 L47 54 L30 42 L13 54 L19 34 L3 22 L23 22Z" fill="#ffe08a" stroke="#e0a830" stroke-width="3"/><path d="M22 30 Q25 33 28 30 M32 30 Q35 33 38 30" stroke="#8a5a1a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M26 37 Q30 40 34 37" stroke="#8a5a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
-
-  // ---------- story books asleep in their little beds ----------
-  const STORIES = ['goodnight-capybara', 'little-star', 'alien-in-my-shed', 'lonely-badger', 'jackdaw', 'mole-worms'];
-  const QUOTES = ['Read me a story?', 'Just one more page...', 'Is it morning?', 'Five more minutes!', 'Tuck me in?', 'Yawn...'];
-  const BED = c => `<svg class="frame" viewBox="0 0 100 70"><rect x="4" y="0" width="10" height="66" rx="4" fill="#8a5a36"/><rect x="86" y="18" width="10" height="48" rx="4" fill="#8a5a36"/><path d="M8 28 H92 V58 H8Z" fill="${c}"/><path d="M8 28 Q30 20 50 30 Q70 20 92 28" fill="${c}" opacity=".85"/><rect x="8" y="54" width="84" height="8" fill="#6b4530"/></svg>`;
-  const SLEEP = '<svg viewBox="0 0 120 42"><g class="c"><ellipse cx="41" cy="24" rx="13" ry="9" fill="#e9dcc2" stroke="#21302e" stroke-width="3"/><ellipse cx="79" cy="24" rx="13" ry="9" fill="#e9dcc2" stroke="#21302e" stroke-width="3"/><path d="M30 25 Q41 32 52 25 M68 25 Q79 32 90 25" stroke="#21302e" stroke-width="3" fill="none"/></g><g class="o" style="opacity:0"><ellipse cx="41" cy="22" rx="13" ry="15" fill="#fff" stroke="#21302e" stroke-width="3"/><ellipse cx="79" cy="22" rx="13" ry="15" fill="#fff" stroke="#21302e" stroke-width="3"/><circle cx="44" cy="25" r="6" fill="#21302e"/><circle cx="82" cy="25" r="6" fill="#21302e"/></g></svg>';
-  STORIES.forEach((slug, i) => { const b = BOOKS[slug]; if (!b) return;
-    const a = document.createElement('a'); a.className = 'bed'; a.href = `books/${slug}.html`; a.style.left = (1.5 + i * 16.4) + '%';
-    a.innerHTML = `<span class="bub">${QUOTES[i]}</span><span class="zz">z z</span><div class="eyes">${SLEEP}</div><div class="bk"><img src="assets/${b.cover}" alt="${b.short}"></div>${BED(['#9fd8e0', '#f2b3b3', '#fac846', '#b7d9a8', '#c9b6e8', '#f5c08a'][i])}`;
-    a.addEventListener('pointerenter', () => { a.classList.add('awake'); a.querySelector('.c').style.opacity = 0; a.querySelector('.o').style.opacity = 1; GS.isOn() && GS.yawn(); });
-    a.addEventListener('pointerleave', () => { a.classList.remove('awake'); a.querySelector('.c').style.opacity = 1; a.querySelector('.o').style.opacity = 0; });
-    $('#beds').appendChild(a); });
-
-  // ---------- music box: Twinkle Twinkle Little Star (traditional) ----------
-  $('#musicbox').addEventListener('click', () => {
-    if (!GS.isOn()) GS.turnOn();
-    const N = { C: 523, D: 587, E: 659, F: 698, G: 784, A: 880 };
-    'C C G G A A G_ F F E E D D C_ G G F F E E D_ G G F F E E D_ C C G G A A G_ F F E E D D C_'.split(' ').forEach((n, k) => {
-      const long = n.endsWith('_'); GS.chime(N[n[0]], k * .34, long ? .9 : .5); });
-    const key = $('#mbkey'); key.style.transformBox = 'fill-box'; key.style.transformOrigin = 'center'; key.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(1080deg)' }], { duration: 14500, easing: 'linear' });
-  });
-
-  // ---------- colour a real page (flood fill on the actual book page) ----------
-  const PAGES = [['capybara', 3], ['capybara', 2], ['capybara', 4], ['redpanda', 3]];
-  const COLOURS = ['#f08c34', '#fac846', '#e86a8a', '#8fd16a', '#5ab4d6', '#a07ad6', '#b8865a', '#ffffff'];
-  const cv = $('#cpage'), cx = cv.getContext('2d', { willReadFrequently: true });
-  let colour = COLOURS[0], pageIdx = 0, base = null;
-  COLOURS.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', c === '#ffffff' ? 'Eraser (white)' : 'Colour ' + c); b.setAttribute('aria-pressed', i === 0);
-    b.addEventListener('click', () => { colour = c; $$('#palette button').forEach(x => x.setAttribute('aria-pressed', x === b)); GS.isOn() && GS.voices.pop(); }); $('#palette').appendChild(b); });
-  PAGES.forEach(([book, n], i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', i === 0); b.setAttribute('aria-label', `Page ${i + 1}`);
-    b.innerHTML = `<img src="assets/samples/${book}/${n}-thumb.jpg" alt="">`; b.addEventListener('click', () => { load(i); $$('#picker button').forEach(x => x.setAttribute('aria-pressed', x === b)); }); $('#picker').appendChild(b); });
-  function load(i) { pageIdx = i; const [book, n] = PAGES[i]; const im = new Image(); im.onload = () => { cx.fillStyle = '#fff'; cx.fillRect(0, 0, 800, 800); cx.drawImage(im, 0, 0, 800, 800);
-      try { base = cx.getImageData(0, 0, 800, 800); } catch (e) { base = null; } };
-    im.src = `assets/samples/${book}/${n}.jpg`; $('#cbook').href = 'https://www.amazon.com/dp/' + (book === 'capybara' ? 'B0H4C8BW8Z' : 'B0H4R6WCTP') + '?tag=gentlebooksho-20'; }
-  load(0);
-  $('#cclear').addEventListener('click', () => load(pageIdx));
-  cv.addEventListener('pointerdown', e => {
-    const r = cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * 800), y = Math.floor((e.clientY - r.top) / r.height * 800);
-    let img; try { img = cx.getImageData(0, 0, 800, 800); } catch (err) { return; }
-    const d = img.data, o = base ? base.data : d, lum = i => o[i] * .3 + o[i + 1] * .59 + o[i + 2] * .11;
-    const start = (y * 800 + x) * 4; if (lum(start) < 120) return;             // tapped a line
-    const tr = parseInt(colour.slice(1, 3), 16), tg = parseInt(colour.slice(3, 5), 16), tb = parseInt(colour.slice(5, 7), 16);
-    const seen = new Uint8Array(800 * 800), stack = [x, y];
-    while (stack.length) { const py = stack.pop(), px = stack.pop(); let lx = px;
-      while (lx >= 0 && !seen[py * 800 + lx] && lum((py * 800 + lx) * 4) >= 120) lx--; lx++;
-      let up = false, dn = false;
-      for (let cx2 = lx; cx2 < 800; cx2++) { const k = py * 800 + cx2, i = k * 4; if (seen[k] || lum(i) < 120) break;
-        seen[k] = 1; // keep a little of the original shading so the line edges stay soft
-        const a = Math.min(1, (lum(i) - 110) / 120); d[i] = tr * a + o[i] * (1 - a); d[i + 1] = tg * a + o[i + 1] * (1 - a); d[i + 2] = tb * a + o[i + 2] * (1 - a);
-        if (py > 0) { const u = k - 800; if (!seen[u] && lum(u * 4) >= 120) { if (!up) { stack.push(cx2, py - 1); up = true; } } else up = false; }
-        if (py < 799) { const v = k + 800; if (!seen[v] && lum(v * 4) >= 120) { if (!dn) { stack.push(cx2, py + 1); dn = true; } } else dn = false; } } }
-    cx.putImageData(img, 0, 0); GS.isOn() && GS.voices.pop();
-  });
-
-  // ---------- one gentle animation loop ----------
-  function tick(now) {
-    const t = now / 1000, W = room.clientWidth, H = room.clientHeight;
-    nstars.forEach(s => s.style.opacity = (.3 + .7 * Math.abs(Math.sin(+s.dataset.p + t * .9))).toFixed(2));
-    bulbs.forEach((b, i) => b.style.opacity = (.55 + .45 * Math.abs(Math.sin(t * 1.3 + i * .8))).toFixed(2));
-    mitems.forEach((m, i) => { const a = t * .5 + i / mitems.length * 6.28; m.style.transform = `translate(${(Math.cos(a) * 70 - 17).toFixed(1)}px,${(Math.sin(a) * 10).toFixed(1)}px) scale(${(.85 + Math.sin(a) * .15).toFixed(2)})`; m.style.zIndex = Math.sin(a) > 0 ? 2 : 1; });
-    const nw = $('.nwindow').clientWidth, nh = $('.nwindow').clientHeight, lx = ((t * 22) % (nw + 120)) - 60;
-    $('#lstar').style.transform = `translate(${lx.toFixed(1)}px,${(nh * .55 + Math.sin(t * 1.4) * 14).toFixed(1)}px) rotate(${(Math.sin(t) * 12).toFixed(1)}deg)`;
-    $$('.bed .zz').forEach((z, i) => { const p = (t * .5 + i * .37) % 1; z.style.transform = `translate(${(p * 16).toFixed(1)}px,${(-p * 26).toFixed(1)}px)`; z.style.opacity = z.parentNode.classList.contains('awake') ? 0 : (1 - p).toFixed(2); });
-    if (!reduce) requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();
-</script>
-<script>
-// ================= CURIOUS KIDS, HANDWRITING, NOOK, GOLDEN YEARS, SEASON =================
-(() => {
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GS = window.GentleSound;
-
-  // ---------- Curious kids: question cards ----------
-  const QA = window.GENTLE_QA;
-  let deck = 0;
-  function deal() {
-    const g = $('#qgrid'); g.innerHTML = '';
-    const pick = [0, 1, 2, 3].map(k => QA[(deck * 4 + k) % QA.length]); deck++;
-    pick.forEach((q, i) => {
-      const gross = q.book === 'gross-book-of-why';
-      const c = document.createElement('button'); c.type = 'button'; c.className = 'qcard' + (gross ? ' gross' : '');
-      c.innerHTML = `<span class="f"><b>${q.q}</b><i>?</i></span><span class="b"><span>${q.a}</span><small>From ${gross ? "The Curious Kid's Gross Book of Why" : 'The Big Book of Why for Little Ones'}</small></span>`;
-      c.addEventListener('click', () => { c.classList.toggle('flip'); if (GS.isOn()) (gross ? GS.burp() : GS.voices.pop()); });
-      g.appendChild(c);
-      c.animate([{ transform: 'translate(-300px,120px) rotate(-30deg) scale(.3)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 650, delay: i * 120, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'backwards' });
-    });
-  }
-  deal(); $('#deal').addEventListener('click', () => { deal(); GS.isOn() && GS.voices.pop(); });
-  const qms = [...Array(6)].map(() => { const q = document.createElement('div'); q.className = 'qm'; q.textContent = '?'; $('#qmarks').appendChild(q); return q; });
-
-  // ---------- Handwriting: the pencil writes, then trace a letter ----------
-  let writeT0 = null;
-  const wobs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && writeT0 === null) writeT0 = performance.now(); }), { threshold: .4 });
-  wobs.observe($('.notepad'));
-  // letters as simple paths on a 600x600 pad
-  const LETTERS = [
-    ['a', 'M390 300 A95 95 0 1 0 390 301 M390 200 V430'],
-    ['b', 'M200 90 V430 M200 330 A95 95 0 1 1 200 331'],
-    ['c', 'M395 245 A110 110 0 1 0 395 405'],
-    ['d', 'M400 90 V430 M400 330 A95 95 0 1 0 400 331'],
-    ['e', 'M200 330 H400 A100 100 0 1 0 380 400'],
-  ];
-  const tc = $('#tcanvas'), tx = tc.getContext('2d'); let li = 0, pts = [], hit = [], drawing = false, last = null, done = false;
-  const svgNS = 'http://www.w3.org/2000/svg', probe = document.createElementNS(svgNS, 'path'); const holder = document.createElementNS(svgNS, 'svg'); holder.style.cssText = 'position:absolute;width:0;height:0'; holder.appendChild(probe); document.body.appendChild(holder);
-  function setupLetter() {
-    probe.setAttribute('d', LETTERS[li][1]); const L = probe.getTotalLength(); pts = []; for (let s = 0; s < L; s += 14) { const p = probe.getPointAtLength(s); pts.push([p.x, p.y]); } hit = pts.map(() => false); done = false;
-    $('#star').classList.remove('on'); paint(); $('#tracepct').textContent = `Letter ${LETTERS[li][0]}: follow the dots`;
-  }
-  function paint() {
-    tx.fillStyle = '#fff'; tx.fillRect(0, 0, 600, 600);
-    tx.strokeStyle = '#e6eef0'; tx.lineWidth = 3; [150, 300, 430].forEach(y => { tx.beginPath(); tx.moveTo(30, y); tx.lineTo(570, y); tx.stroke(); });
-    pts.forEach(([x, y], i) => { tx.fillStyle = hit[i] ? '#f08c34' : '#b9c9c7'; tx.beginPath(); tx.arc(x, y, hit[i] ? 9 : 6, 0, 6.28); tx.fill(); });
-    tx.fillStyle = '#105c64'; tx.beginPath(); tx.arc(pts[0][0], pts[0][1], 12, 0, 6.28); tx.fill();
-  }
-  const pos = e => { const r = tc.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 600, (e.clientY - r.top) / r.height * 600]; };
-  tc.addEventListener('pointerdown', e => { drawing = true; last = pos(e); tc.setPointerCapture(e.pointerId); });
-  tc.addEventListener('pointerup', () => { drawing = false; });
-  tc.addEventListener('pointermove', e => {
-    if (!drawing || done) return; const p = pos(e);
-    tx.strokeStyle = '#105c64'; tx.lineWidth = 14; tx.lineCap = 'round'; tx.beginPath(); tx.moveTo(last[0], last[1]); tx.lineTo(p[0], p[1]); tx.stroke(); last = p;
-    let changed = false; pts.forEach(([x, y], i) => { if (!hit[i] && Math.hypot(x - p[0], y - p[1]) < 30) { hit[i] = true; changed = true; } });
-    if (changed) { const n = hit.filter(Boolean).length / hit.length; $('#tracepct').textContent = `${Math.round(n * 100)}% traced`;
-      pts.forEach(([x, y], i) => { if (hit[i]) { tx.fillStyle = '#f08c34'; tx.beginPath(); tx.arc(x, y, 9, 0, 6.28); tx.fill(); } });
-      if (n >= .85) { done = true; $('#star').classList.add('on'); $('#tracepct').textContent = 'Gold star! Beautiful letter.'; if (GS.isOn()) [1047, 1319, 1568, 2093].forEach((f, k) => GS.chime(f, k * .1, .6)); } }
-  });
-  $('#tclear').addEventListener('click', setupLetter);
-  $('#tnext').addEventListener('click', () => { li = (li + 1) % LETTERS.length; setupLetter(); });
-  setupLetter();
-
-  // ---------- Colouring nook: colour follows the cursor ----------
-  const bp = $('#brushpage');
-  bp.addEventListener('pointermove', e => { const r = bp.getBoundingClientRect(); bp.style.setProperty('--bx', (e.clientX - r.left) + 'px'); bp.style.setProperty('--by', (e.clientY - r.top) + 'px'); });
-
-  // ---------- Golden years: time machine dial ----------
-  const YEARS = [['1951', 'B0HJ2PXK3N', -60], ['1956', 'B0HJC5LFYL', -20], ['1960', 'B0HHY8LZFG', 20], ['1966', 'B0HHTBDD9Q', 60]];
-  YEARS.forEach(([y, asin, ang], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = y; b.setAttribute('aria-pressed', i === 0);
-    b.addEventListener('click', () => {
-      $$('#years button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      $('#needle').animate([{ transform: getComputedStyle($('#needle')).transform === 'none' ? 'rotate(-60deg)' : getComputedStyle($('#needle')).transform }, { transform: `rotate(${ang}deg)` }], { duration: 700, easing: 'cubic-bezier(.3,1.6,.5,1)', fill: 'forwards' });
-      const img = $('#bornimg'); img.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }, { transform: 'rotateY(0)' }], { duration: 600 });
-      setTimeout(() => { img.src = `assets/born-${y}.jpg`; img.alt = `Born in ${y} book cover`; $('#borntxt').textContent = `Born in ${y}: 101 Things You Will Never Forget`; $('#bornbook').href = 'https://www.amazon.com/dp/' + asin + '?tag=gentlebooksho-20'; }, 300);
-      if (GS.isOn()) { GS.chime(784, 0, .4); GS.chime(1175, .12, .6); }
-    }); $('#years').appendChild(b); });
-  const nd = $('#needle'); nd.style.transformBox = 'view-box'; nd.style.transformOrigin = '100px 100px'; nd.style.transform = 'rotate(-60deg)';
-  $('#gcat').addEventListener('pointerenter', () => GS.isOn() && GS.purr());
-  $('.gclock').addEventListener('pointerenter', () => GS.isOn() && GS.tick());
-
-  // chair exercise: three moves on a loop
-  const MOVES = [['Seated arm raise', t => ({ l: [130 - 10 * t, 140 - 110 * t], r: [210 + 10 * t, 140 - 110 * t], k: 0, lean: 0 })],
-                 ['Gentle side reach', t => ({ l: [130 - 30 * t, 140 - 60 * t], r: [210, 140 - 110 * t], k: 0, lean: -10 * t })],
-                 ['Knee lift', t => ({ l: [130, 140], r: [210, 140], k: 40 * t, lean: 0 })]];
-  const setLine = (id, x1, y1, x2, y2) => $(id).setAttribute('d', `M${x1} ${y1} L${x2} ${y2}`);
-
-  // ---------- Seasonal: the Halloween corner ----------
-  const HW = ['halloween-pocket-sudoku', 'halloween-mosaics-complete', 'halloween-grayscale-vol1', 'halloween-seek-and-find', 'halloween-word-search-easy', 'halloween-grayscale-complete', 'halloween-mosaics-vol2'];
-  const simgs = HW.map(s => { const im = document.createElement('img'); im.src = `assets/${s}.jpg`; im.alt = ''; $('#sring').appendChild(im); return im; });
-  const GHOST = '<svg viewBox="0 0 100 120" width="100%"><path d="M50 4 C22 4 8 26 8 52 V112 L20 102 L32 114 L44 102 L56 114 L68 102 L80 114 L92 104 V52 C92 26 78 4 50 4Z" fill="#eef1ff"/><ellipse cx="36" cy="48" rx="7" ry="10" fill="#1b1030"/><ellipse cx="64" cy="48" rx="7" ry="10" fill="#1b1030"/><ellipse cx="50" cy="72" rx="8" ry="10" fill="#1b1030"/></svg>';
-  const sgh = [...Array(3)].map(() => { const g = document.createElement('div'); g.className = 'sghost'; g.innerHTML = GHOST; $('#sghosts').appendChild(g); return g; });
-
-  // ---------- hedgehog prize ----------
-  $('#pclose').addEventListener('click', () => $('#prize').hidden = true);
-  addEventListener('keydown', e => { if (e.key === 'Escape') $('#prize').hidden = true; });
-
-  function tick(now) {
-    const t = now / 1000;
-    qms.forEach((q, i) => { const p = (t * .35 + i / qms.length) % 1; q.style.transform = `translate(${(-50 + Math.sin(p * 6 + i) * 90).toFixed(1)}px,${(-p * 190).toFixed(1)}px) rotate(${(Math.sin(t + i) * 20).toFixed(1)}deg)`; q.style.opacity = (Math.sin(p * Math.PI)).toFixed(2); });
-    if (writeT0 !== null) { const e = (now - writeT0) / 1000; const w1 = Math.min(1, e / 2.4), w2 = Math.min(1, Math.max(0, (e - 2.8) / 1.8));
-      $('#write1').style.clipPath = `inset(0 ${(100 - w1 * 100).toFixed(1)}% 0 0)`; $('#write2').style.clipPath = `inset(0 ${(100 - w2 * 100).toFixed(1)}% 0 0)`;
-      const tgt = w1 < 1 ? $('#write1') : $('#write2'), wr = w1 < 1 ? w1 : w2, np = $('.notepad').getBoundingClientRect(), r = tgt.getBoundingClientRect();
-      $('#pencil2').style.transform = `translate(${(r.left - np.left + r.width * wr - 4).toFixed(0)}px,${(r.top - np.top + r.height * .6 + Math.sin(e * 30) * 5).toFixed(0)}px) rotate(-35deg)`;
-      if (e > 9) writeT0 = now; }
-    $('#steam').setAttribute('transform', `translate(0 ${(-((t * 12) % 10)).toFixed(1)})`); $('#steam').style.opacity = (.4 + .3 * Math.sin(t * 2)).toFixed(2);
-    // exercise loop: 3 moves x 4s
-    const mi = Math.floor(t / 4) % 3, ph = (t % 4) / 4, k = Math.sin(ph * Math.PI); const m = MOVES[mi][1](k);
-    $('#exname').textContent = MOVES[mi][0];
-    setLine('#armL', 170, 105, m.l[0], m.l[1]); setLine('#armR', 170, 105, m.r[0], m.r[1]);
-    setLine('#thigh', 170, 170, 115, 172 - m.k); setLine('#shin', 115, 172 - m.k, 112 - m.k * .3, 245 - m.k); setLine('#torso', 170, 170, 170 + m.lean, 95);
-    $('#headc').setAttribute('cx', 170 + m.lean * 1.3);
-    $('#gmin').setAttribute('transform', `rotate(${(t * 6) % 360} 60 60)`); $('#ghour').setAttribute('transform', `rotate(${(t * .5) % 360} 60 60)`);
-    simgs.forEach((im, i) => { const a = t * 22 + i * 60; im.style.transform = `rotateY(${a}deg) translateZ(210px)`; im.style.opacity = (.45 + .55 * (Math.cos(a * Math.PI / 180) + 1) / 2).toFixed(2); });
-    sgh.forEach((g, i) => { const W = $('.season').clientWidth; const x = ((t * (30 + i * 12) + i * 400) % (W + 200)) - 100; g.style.transform = `translate(${x.toFixed(0)}px,${(90 + i * 120 + Math.sin(t + i) * 20).toFixed(0)}px)`; });
-    if (!reduce) requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();
-</script>
-<script>new IntersectionObserver(e=>document.querySelector('.nav').classList.toggle('dark',e[e.length-1].isIntersecting),{rootMargin:'-70px 0px 0px'}).observe(document.getElementById('packs-top'));</script>
+<section class="packs" id="packs-top" aria-label="Tear open a pack of our books"><iframe id="packsframe" src="packs/index.html" title="Three foil packs of books in 3D. Tear one open."></iframe><a class="down" href="#top">Or choose a world</a></section>
+<section class="map" id="top"><h1>Gentle books for <em>little ones</em> and <em>golden years</em></h1><p>Big friendly pages and zero stress. Choose a world and step in.</p><div class="portals"><a class="portal" href="#christmas" style="--c:#6af0d0"><span class="pw"><img src="packs/art/reindeer-w.webp" alt="" loading="lazy"></span><img class="ps" src="packs/art/reindeer-s.webp" alt="" loading="lazy"><b>Christmas</b></a><a class="portal" href="#little" style="--c:#ffd76a"><span class="pw"><img src="packs/art/star-w.webp" alt="" loading="lazy"></span><img class="ps" src="packs/art/star-s.webp" alt="" loading="lazy"><b>Little ones</b></a><a class="portal" href="#curious" style="--c:#2fe0d0"><span class="pw"><img src="packs/art/alien-w.webp" alt="" loading="lazy"></span><img class="ps" src="packs/art/alien-s.webp" alt="" loading="lazy"><b>Curious kids</b></a><a class="portal" href="#learning" style="--c:#7fb4ff"><span class="pw"><img src="packs/art/quill-w.webp" alt="" loading="lazy"></span><img class="ps" src="packs/art/quill-s.webp" alt="" loading="lazy"><b>Handwriting</b></a><a class="portal" href="#nook" style="--c:#3fe0a0"><span class="pw"><img src="packs/art/owl-w.webp" alt="" loading="lazy"></span><img class="ps" src="packs/art/owl-s.webp" alt="" loading="lazy"><b>Coloring and puzzles</b></a><a class="portal" href="#golden" style="--c:#ffb347"><span class="pw"><img src="packs/art/gramophone-w.webp" alt="" loading="lazy"></span><img class="ps" src="packs/art/gramophone-s.webp" alt="" loading="lazy"><b>Golden years</b></a><a class="portal" href="#mystery" style="--c:#ff6a5a"><span class="pw"><img src="packs/art/detective-w.webp" alt="" loading="lazy"></span><img class="ps" src="packs/art/detective-s.webp" alt="" loading="lazy"><b>Mysteries</b></a><a class="portal" href="#poetry" style="--c:#e6a8ff"><span class="pw"><img src="packs/art/moth-w.webp" alt="" loading="lazy"></span><img class="ps" src="packs/art/moth-s.webp" alt="" loading="lazy"><b>Poetry</b></a></div></section>
+<section class="world r" id="christmas" style="--c:#6af0d0;--deep:#04161f;--w:url(packs/art/reindeer-w.webp)" data-c="#6af0d0" aria-label="The Christmas shelf">
+<div class="gate"><div class="bg"><img src="packs/art/reindeer-w.webp" srcset="packs/art/reindeer-w.webp 900w, packs/art/reindeer-w2.webp 1536w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+<img class="hero" src="packs/art/reindeer-s.webp" alt="" loading="lazy" decoding="async">
+<div class="say"><div class="kick">The Christmas shelf</div><h2>Snow outside.<br><em>Color inside.</em></h2><p>Twenty four bedtime doors, hidden pictures, and fifty pages of midwinter waiting for your color.</p><a class="cta" href="https://ainjection.github.io/christmas-books/?src=gentle-season">Visit the Christmas Shelf</a></div></div>
+<div class="in"><div class="shelf"><div class="shead"><h3>Christmas books</h3><div class="ctl"><button type="button" class="ar" data-d="-1" aria-label="Previous books">&#8249;</button><button type="button" class="ar" data-d="1" aria-label="More books">&#8250;</button><button type="button" class="all" aria-pressed="false">See all 5</button></div></div>
+<div class="flow"><article class="bk"><a class="foil cardlink" href="books/advent-doors.html" aria-label="Look inside The Advent Doors: 24 Christmas Stories"><span class="art"><img src="assets/advent-doors.jpg" alt="The Advent Doors: 24 Christmas Stories cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/advent-doors.html">The Advent Doors: 24 Christmas Stories</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HR1LLB23?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/advent-doors.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/christmas-seek-and-find.html" aria-label="Look inside Christmas Seek &amp; Find"><span class="art"><img src="assets/christmas-seek-and-find.jpg" alt="Christmas Seek &amp; Find cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/christmas-seek-and-find.html">Christmas Seek &amp; Find</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H7MK2MWQ?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/christmas-seek-and-find.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/christmas-grayscale-vol1.html" aria-label="Look inside Christmas Grayscale: Vol. 1"><span class="art"><img src="assets/christmas-grayscale-vol1.jpg" alt="Christmas Grayscale: Vol. 1 cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/christmas-grayscale-vol1.html">Christmas Grayscale: Vol. 1</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHSG215H?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/christmas-grayscale-vol1.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/christmas-grayscale-vol2.html" aria-label="Look inside Christmas Grayscale: Vol. 2"><span class="art"><img src="assets/christmas-grayscale-vol2.jpg" alt="Christmas Grayscale: Vol. 2 cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/christmas-grayscale-vol2.html">Christmas Grayscale: Vol. 2</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHSG2M4Q?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/christmas-grayscale-vol2.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/christmas-grayscale-complete.html" aria-label="Look inside Christmas Grayscale: Complete Collection"><span class="art"><img src="assets/christmas-grayscale-complete.jpg" alt="Christmas Grayscale: Complete Collection cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/christmas-grayscale-complete.html">Christmas Grayscale: Complete Collection</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHBZK7S1?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/christmas-grayscale-complete.html">Look inside</a></div></article></div></div></div></section>
+<section class="world l" id="little" style="--c:#ffd76a;--deep:#0b0a24;--w:url(packs/art/star-w.webp)" data-c="#ffd76a" aria-label="Little ones">
+<div class="gate"><div class="bg"><img src="packs/art/star-w.webp" srcset="packs/art/star-w.webp 900w, packs/art/star-w2.webp 1536w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+<img class="hero" src="packs/art/star-s.webp" alt="" loading="lazy" decoding="async">
+<div class="say"><div class="kick">Little ones</div><h2>Bold coloring and<br><em>bedtime stories</em></h2><p>Thick lines for small hands, and gentle stories for the last ten minutes of the day.</p></div></div>
+<div class="in"><i id="coloring"></i><div class="shelf"><div class="shead"><h3>Bold and easy coloring</h3><div class="ctl"><button type="button" class="ar" data-d="-1" aria-label="Previous books">&#8249;</button><button type="button" class="ar" data-d="1" aria-label="More books">&#8250;</button><button type="button" class="all" aria-pressed="false">See all 7</button></div></div>
+<div class="flow"><article class="bk"><a class="foil cardlink" href="books/capybara.html" aria-label="Look inside Capybara Bold &amp; Easy"><span class="art"><img src="assets/capybara.jpg" alt="Capybara Bold &amp; Easy cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/capybara.html">Capybara Bold &amp; Easy</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H4C8BW8Z?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/capybara.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/axolotl.html" aria-label="Look inside Axolotl Bold &amp; Easy"><span class="art"><img src="assets/axolotl.jpg" alt="Axolotl Bold &amp; Easy cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/axolotl.html">Axolotl Bold &amp; Easy</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H4RNT1M8?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/axolotl.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/axolotls-bold-easy.html" aria-label="Look inside Adorable Axolotls"><span class="art"><img src="assets/axolotls-bold-easy.jpg" alt="Adorable Axolotls cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/axolotls-bold-easy.html">Adorable Axolotls</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H6MPCHY9?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/axolotls-bold-easy.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/redpanda.html" aria-label="Look inside Red Panda Bold &amp; Easy"><span class="art"><img src="assets/redpanda.jpg" alt="Red Panda Bold &amp; Easy cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/redpanda.html">Red Panda Bold &amp; Easy</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H4R6WCTP?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/redpanda.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/hedgehog.html" aria-label="Look inside Hedgehog Bold &amp; Easy"><span class="art"><img src="assets/hedgehog.jpg" alt="Hedgehog Bold &amp; Easy cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/hedgehog.html">Hedgehog Bold &amp; Easy</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H4LQ5VT8?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/hedgehog.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/sea-otter.html" aria-label="Look inside Cute Sea Otters"><span class="art"><img src="assets/sea-otter.jpg" alt="Cute Sea Otters cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/sea-otter.html">Cute Sea Otters</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H4ZRFMYK?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/sea-otter.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/animal-football.html" aria-label="Look inside Animal Football All-Stars"><span class="art"><img src="assets/animal-football.jpg" alt="Animal Football All-Stars cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/animal-football.html">Animal Football All-Stars</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H4VJ8SL4?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/animal-football.html">Look inside</a></div></article></div></div><div class="toy"><div class="toyhead"><h3>Color a real page</h3><p>Tap a color, then tap the picture.</p></div><div class="toyrow"><div class="canvas-wrap"><canvas id="cpage" width="800" height="800" aria-label="Coloring page"></canvas></div>
+<div class="side"><div class="palette" id="palette" role="group" aria-label="Colors"></div><div class="picker" id="picker" role="group" aria-label="Choose a page"></div><div class="btns"><button class="soft" id="cclear" type="button">Start again</button><a class="soft" id="cbook" href="https://www.amazon.com/dp/B0H4C8BW8Z?tag=gentlebooksho-20" target="_blank" rel="noopener">Get the whole book</a></div></div></div></div><i id="stories"></i><div class="shelf"><div class="shead"><h3>Bedtime stories</h3><div class="ctl"><button type="button" class="ar" data-d="-1" aria-label="Previous books">&#8249;</button><button type="button" class="ar" data-d="1" aria-label="More books">&#8250;</button><button type="button" class="all" aria-pressed="false">See all 7</button></div></div>
+<div class="flow"><article class="bk"><a class="foil cardlink" href="books/advent-doors.html" aria-label="Look inside The Advent Doors: 24 Christmas Stories"><span class="art"><img src="assets/advent-doors.jpg" alt="The Advent Doors: 24 Christmas Stories cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/advent-doors.html">The Advent Doors: 24 Christmas Stories</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HR1LLB23?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/advent-doors.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/goodnight-capybara.html" aria-label="Look inside Goodnight, Little Capybara"><span class="art"><img src="assets/goodnight-capybara.jpg" alt="Goodnight, Little Capybara cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/goodnight-capybara.html">Goodnight, Little Capybara</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H5711HFP?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/goodnight-capybara.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/little-star.html" aria-label="Look inside The Little Star Who Couldn&#x27;t Sleep"><span class="art"><img src="assets/little-star.jpg" alt="The Little Star Who Couldn&#x27;t Sleep cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/little-star.html">The Little Star Who Couldn&#x27;t Sleep</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H5SPVM93?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/little-star.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/alien-in-my-shed.html" aria-label="Look inside The Alien I Found in My Shed"><span class="art"><img src="assets/alien-in-my-shed.jpg" alt="The Alien I Found in My Shed cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/alien-in-my-shed.html">The Alien I Found in My Shed</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHHSQNTF?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/alien-in-my-shed.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/lonely-badger.html" aria-label="Look inside The Lonely Badger"><span class="art"><img src="assets/badger.jpg" alt="The Lonely Badger cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/lonely-badger.html">The Lonely Badger</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H4MF22M4?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/lonely-badger.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/jackdaw.html" aria-label="Look inside The Jackdaw with a Broken Wing"><span class="art"><img src="assets/jackdaw.jpg" alt="The Jackdaw with a Broken Wing cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/jackdaw.html">The Jackdaw with a Broken Wing</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H4M75C14?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/jackdaw.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/mole-worms.html" aria-label="Look inside The Mole Who Wouldn&#x27;t Eat Worms"><span class="art"><img src="assets/mole-worms.jpg" alt="The Mole Who Wouldn&#x27;t Eat Worms cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/mole-worms.html">The Mole Who Wouldn&#x27;t Eat Worms</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H4ZTMHYN?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/mole-worms.html">Look inside</a></div></article></div></div></div></section>
+<section class="world r" id="curious" style="--c:#2fe0d0;--deep:#04211f;--w:url(packs/art/alien-w.webp)" data-c="#2fe0d0" aria-label="Curious kids">
+<div class="gate"><div class="bg"><img src="packs/art/alien-w.webp" srcset="packs/art/alien-w.webp 900w, packs/art/alien-w2.webp 1536w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+<img class="hero" src="packs/art/alien-s.webp" alt="" loading="lazy" decoding="async">
+<div class="say"><div class="kick">Curious kids</div><h2>A thousand questions,<br><em>one answer at a time</em></h2><p>Big Books of Why for the child who never stops asking.</p></div></div>
+<div class="in"><div class="shelf"><div class="shead"><h3>The Big Books of Why</h3><div class="ctl"><button type="button" class="ar" data-d="-1" aria-label="Previous books">&#8249;</button><button type="button" class="ar" data-d="1" aria-label="More books">&#8250;</button><button type="button" class="all" aria-pressed="false">See all 6</button></div></div>
+<div class="flow"><article class="bk"><a class="foil cardlink" href="books/big-book-of-why.html" aria-label="Look inside The Curious Kid&#x27;s Big Book of Why"><span class="art"><img src="assets/big-book-of-why.jpg" alt="The Curious Kid&#x27;s Big Book of Why cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/big-book-of-why.html">The Curious Kid&#x27;s Big Book of Why</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HJDYLGG1?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/big-book-of-why.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/gross-book-of-why.html" aria-label="Look inside The Curious Kid&#x27;s Gross Book of Why"><span class="art"><img src="assets/gross-book-of-why.jpg" alt="The Curious Kid&#x27;s Gross Book of Why cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/gross-book-of-why.html">The Curious Kid&#x27;s Gross Book of Why</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHZTLVH3?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/gross-book-of-why.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/big-book-of-why-curious-kids.html" aria-label="Look inside The Big Book of Why for Curious Kids"><span class="art"><img src="assets/big-book-of-why-curious-kids.jpg" alt="The Big Book of Why for Curious Kids cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/big-book-of-why-curious-kids.html">The Big Book of Why for Curious Kids</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HKDKKWJ2?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/big-book-of-why-curious-kids.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/big-book-of-what-if.html" aria-label="Look inside The Big Book of What If? for Curious Kids"><span class="art"><img src="assets/big-book-of-what-if.jpg" alt="The Big Book of What If? for Curious Kids cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/big-book-of-what-if.html">The Big Book of What If? for Curious Kids</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HJND6SVK?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/big-book-of-what-if.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/big-book-of-why-little-ones.html" aria-label="Look inside Big Book of Why for Little Ones"><span class="art"><img src="assets/big-book-of-why-little-ones.jpg" alt="Big Book of Why for Little Ones cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/big-book-of-why-little-ones.html">Big Book of Why for Little Ones</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HKBW1Q8G?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/big-book-of-why-little-ones.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/bug-facts.html" aria-label="Look inside 500 Gross and Amazing Bug Facts"><span class="art"><img src="assets/bug-facts.jpg" alt="500 Gross and Amazing Bug Facts cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/bug-facts.html">500 Gross and Amazing Bug Facts</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HJP8829L?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/bug-facts.html">Look inside</a></div></article></div></div><div class="toy"><div class="toyhead"><h3>Flip a question</h3><p>Real questions from the books, answered in plain words a child can repeat at the dinner table.</p></div><div class="qgrid" id="qgrid"></div><button class="soft" id="deal" type="button">Deal new questions</button></div></div></section>
+<section class="world l" id="learning" style="--c:#7fb4ff;--deep:#060f2b;--w:url(packs/art/quill-w.webp)" data-c="#7fb4ff" aria-label="Handwriting and learning">
+<div class="gate"><div class="bg"><img src="packs/art/quill-w.webp" srcset="packs/art/quill-w.webp 900w, packs/art/quill-w2.webp 1536w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+<img class="hero" src="packs/art/quill-s.webp" alt="" loading="lazy" decoding="async">
+<div class="say"><div class="kick">Handwriting and learning</div><h2>When writing<br><em>is hard work</em></h2><p>Dysgraphia workbooks for kids, teens and high school, left-handed tracing, grammar, and a planner for busy ADHD brains.</p></div></div>
+<div class="in"><div class="shelf"><div class="shead"><h3>Handwriting, learning and focus</h3><div class="ctl"><button type="button" class="ar" data-d="-1" aria-label="Previous books">&#8249;</button><button type="button" class="ar" data-d="1" aria-label="More books">&#8250;</button><button type="button" class="all" aria-pressed="false">See all 14</button></div></div>
+<div class="flow"><article class="bk"><a class="foil cardlink" href="books/dysgraphia-teens-vol2.html" aria-label="Look inside Dysgraphia Workbook: Teens Volume 2"><span class="art"><img src="assets/dysgraphia-teens-vol2.jpg" alt="Dysgraphia Workbook: Teens Volume 2 cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/dysgraphia-teens-vol2.html">Dysgraphia Workbook: Teens Volume 2</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HSLMSYYF" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/dysgraphia-teens-vol2.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/dysgraphia-cursive-teens.html" aria-label="Look inside Dysgraphia Cursive: Teens"><span class="art"><img src="assets/dysgraphia-cursive-teens.jpg" alt="Dysgraphia Cursive: Teens cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/dysgraphia-cursive-teens.html">Dysgraphia Cursive: Teens</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HSLVS38H" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/dysgraphia-cursive-teens.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/dysgraphia-print-8-12.html" aria-label="Look inside Dysgraphia Print Workbook: Ages 8-12"><span class="art"><img src="assets/dysgraphia-print-8-12.jpg" alt="Dysgraphia Print Workbook: Ages 8-12 cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/dysgraphia-print-8-12.html">Dysgraphia Print Workbook: Ages 8-12</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HPMLLRM7" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/dysgraphia-print-8-12.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/dysgraphia-quill-kids.html" aria-label="Look inside Dysgraphia Workbook with Quill"><span class="art"><img src="assets/dysgraphia-quill-kids.jpg" alt="Dysgraphia Workbook with Quill cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/dysgraphia-quill-kids.html">Dysgraphia Workbook with Quill</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HMFRM1JQ" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/dysgraphia-quill-kids.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/dysgraphia-kids.html" aria-label="Look inside Dysgraphia Workbook: Kids"><span class="art"><img src="assets/dysgraphia-kids.jpg" alt="Dysgraphia Workbook: Kids cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/dysgraphia-kids.html">Dysgraphia Workbook: Kids</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H7B8ZMBN?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/dysgraphia-kids.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/dysgraphia-teens.html" aria-label="Look inside Dysgraphia Workbook: Teens"><span class="art"><img src="assets/dysgraphia-teens.jpg" alt="Dysgraphia Workbook: Teens cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/dysgraphia-teens.html">Dysgraphia Workbook: Teens</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H7D6LNHF?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/dysgraphia-teens.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/dysgraphia-highschool.html" aria-label="Look inside Dysgraphia Workbook: High School"><span class="art"><img src="assets/dysgraphia-highschool.jpg" alt="Dysgraphia Workbook: High School cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/dysgraphia-highschool.html">Dysgraphia Workbook: High School</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HJDKRRDH?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/dysgraphia-highschool.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/dysgraphia-cursive.html" aria-label="Look inside Dysgraphia Workbook: Cursive"><span class="art"><img src="assets/dysgraphia-cursive.jpg" alt="Dysgraphia Workbook: Cursive cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/dysgraphia-cursive.html">Dysgraphia Workbook: Cursive</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HJRP8S6F?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/dysgraphia-cursive.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/readable-handwriting-adults.html" aria-label="Look inside Readable Handwriting for Adults"><span class="art"><img src="assets/readable-handwriting-adults.jpg" alt="Readable Handwriting for Adults cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/readable-handwriting-adults.html">Readable Handwriting for Adults</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HTHNQYHN" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/readable-handwriting-adults.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/middle-school-grammar.html" aria-label="Look inside Middle School Grammar Workbook"><span class="art"><img src="assets/middle-school-grammar.jpg" alt="Middle School Grammar Workbook cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/middle-school-grammar.html">Middle School Grammar Workbook</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HTKND531" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/middle-school-grammar.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/left-handed-tracing.html" aria-label="Look inside Left-Handed Letter Tracing"><span class="art"><img src="assets/left-handed-tracing.jpg" alt="Left-Handed Letter Tracing cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/left-handed-tracing.html">Left-Handed Letter Tracing</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H65D8H1N?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/left-handed-tracing.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/left-handed-handwriting.html" aria-label="Look inside Left-Handed Handwriting Workbook"><span class="art"><img src="assets/left-handed-handwriting.jpg" alt="Left-Handed Handwriting Workbook cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/left-handed-handwriting.html">Left-Handed Handwriting Workbook</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HGNPYQ7P?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/left-handed-handwriting.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/pre-writing-skills.html" aria-label="Look inside Pre-Writing Skills for Little Hands"><span class="art"><img src="assets/pre-writing-skills.jpg" alt="Pre-Writing Skills for Little Hands cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/pre-writing-skills.html">Pre-Writing Skills for Little Hands</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HGMMBQSD?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/pre-writing-skills.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/adhd-5-minute-reset.html" aria-label="Look inside The 5-Minute Reset"><span class="art"><img src="assets/adhd-5-minute-reset.jpg" alt="The 5-Minute Reset cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/adhd-5-minute-reset.html">The 5-Minute Reset</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H4VPZDQL?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/adhd-5-minute-reset.html">Look inside</a></div></article></div></div><div class="toy"><div class="toyhead"><h3>Trace the letter in light</h3><p id="tracepct">Follow the dots.</p></div><div class="toyrow"><div class="canvas-wrap dark"><canvas id="tcanvas" width="600" height="600" aria-label="Letter tracing pad"></canvas><div id="star" aria-hidden="true">&#9733;</div></div><div class="side"><p class="note">Slow is fine. Our workbooks use the same big, clear dots, with plenty of room for hands that find writing hard.</p><div class="btns"><button class="soft" id="tclear" type="button">Try again</button><button class="soft" id="tnext" type="button">Next letter</button></div></div></div></div></div></section>
+<section class="world r" id="nook" style="--c:#3fe0a0;--deep:#041a12;--w:url(packs/art/owl-w.webp)" data-c="#3fe0a0" aria-label="The coloring nook">
+<div class="gate"><div class="bg"><img src="packs/art/owl-w.webp" srcset="packs/art/owl-w.webp 900w, packs/art/owl-w2.webp 1536w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+<img class="hero" src="packs/art/owl-s.webp" alt="" loading="lazy" decoding="async">
+<div class="say"><div class="kick">The coloring nook</div><h2>A quiet hour,<br><em>deep in the wild</em></h2><p>Detailed grayscale pages, color-by-number mysteries and puzzles for grown-ups.</p></div></div>
+<div class="in"><i id="grayscale"></i><div class="shelf"><div class="shead"><h3>Detailed grayscale coloring</h3><div class="ctl"><button type="button" class="ar" data-d="-1" aria-label="Previous books">&#8249;</button><button type="button" class="ar" data-d="1" aria-label="More books">&#8250;</button><button type="button" class="all" aria-pressed="false">See all 8</button></div></div>
+<div class="flow"><article class="bk"><a class="foil cardlink" href="books/into-the-wild.html" aria-label="Look inside Into the Wild"><span class="art"><img src="assets/into-the-wild.jpg" alt="Into the Wild cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/into-the-wild.html">Into the Wild</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H5FKHMLF?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/into-the-wild.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/mythic-kingdoms.html" aria-label="Look inside Mythic Kingdoms"><span class="art"><img src="assets/mythic-kingdoms.jpg" alt="Mythic Kingdoms cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/mythic-kingdoms.html">Mythic Kingdoms</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H5JDBBHD?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/mythic-kingdoms.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/christmas-grayscale-vol1.html" aria-label="Look inside Christmas Grayscale: Vol. 1"><span class="art"><img src="assets/christmas-grayscale-vol1.jpg" alt="Christmas Grayscale: Vol. 1 cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/christmas-grayscale-vol1.html">Christmas Grayscale: Vol. 1</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHSG215H?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/christmas-grayscale-vol1.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/christmas-grayscale-vol2.html" aria-label="Look inside Christmas Grayscale: Vol. 2"><span class="art"><img src="assets/christmas-grayscale-vol2.jpg" alt="Christmas Grayscale: Vol. 2 cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/christmas-grayscale-vol2.html">Christmas Grayscale: Vol. 2</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHSG2M4Q?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/christmas-grayscale-vol2.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/christmas-grayscale-complete.html" aria-label="Look inside Christmas Grayscale: Complete Collection"><span class="art"><img src="assets/christmas-grayscale-complete.jpg" alt="Christmas Grayscale: Complete Collection cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/christmas-grayscale-complete.html">Christmas Grayscale: Complete Collection</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHBZK7S1?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/christmas-grayscale-complete.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-grayscale-vol1.html" aria-label="Look inside Halloween Grayscale: Vol. 1"><span class="art"><img src="assets/halloween-grayscale-vol1.jpg" alt="Halloween Grayscale: Vol. 1 cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-grayscale-vol1.html">Halloween Grayscale: Vol. 1</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HGVBNKZS?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-grayscale-vol1.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-grayscale-vol2.html" aria-label="Look inside Halloween Grayscale: Vol. 2"><span class="art"><img src="assets/halloween-grayscale-vol2.jpg" alt="Halloween Grayscale: Vol. 2 cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-grayscale-vol2.html">Halloween Grayscale: Vol. 2</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HGVLK1VQ?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-grayscale-vol2.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-grayscale-complete.html" aria-label="Look inside Halloween Grayscale: Complete Collection"><span class="art"><img src="assets/halloween-grayscale-complete.jpg" alt="Halloween Grayscale: Complete Collection cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-grayscale-complete.html">Halloween Grayscale: Complete Collection</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HGVDWKP4?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-grayscale-complete.html">Look inside</a></div></article></div></div><div class="toy"><div class="toyhead"><h3>Bring the page to life</h3><p>The gray shading does the hard work. Slide your finger or mouse over the page to pour in the color.</p></div><div class="brushpage" id="brushpage"><img src="assets/samples/into-the-wild/3.jpg" alt="Grayscale coloring page from Into the Wild" loading="lazy"><div class="tint" aria-hidden="true"></div></div></div><i id="puzzles-games"></i><i id="mosaics"></i><i id="seekfind"></i><div class="shelf"><div class="shead"><h3>Puzzles and activity books</h3><div class="ctl"><button type="button" class="ar" data-d="-1" aria-label="Previous books">&#8249;</button><button type="button" class="ar" data-d="1" aria-label="More books">&#8250;</button><button type="button" class="all" aria-pressed="false">See all 9</button></div></div>
+<div class="flow"><article class="bk"><a class="foil cardlink" href="books/no-word-list.html" aria-label="Look inside No Word List: 100 Trivia Puzzles for Clever Teens"><span class="art"><img src="assets/no-word-list.jpg" alt="No Word List: 100 Trivia Puzzles for Clever Teens cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/no-word-list.html">No Word List: 100 Trivia Puzzles for Clever Teens</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HRSWKV76?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/no-word-list.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-pocket-sudoku.html" aria-label="Look inside Pocket Sudoku: Halloween Edition"><span class="art"><img src="assets/halloween-pocket-sudoku.jpg" alt="Pocket Sudoku: Halloween Edition cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-pocket-sudoku.html">Pocket Sudoku: Halloween Edition</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HL6G178R?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-pocket-sudoku.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/dogs-mystery-mosaics.html" aria-label="Look inside 100 Dogs Mystery Mosaics"><span class="art"><img src="assets/dogs-mystery-mosaics.jpg" alt="100 Dogs Mystery Mosaics cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/dogs-mystery-mosaics.html">100 Dogs Mystery Mosaics</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HH7G1D5P?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/dogs-mystery-mosaics.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/summer-seek-and-find.html" aria-label="Look inside Summer Seek &amp; Find"><span class="art"><img src="assets/summer-seek-and-find.jpg" alt="Summer Seek &amp; Find cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/summer-seek-and-find.html">Summer Seek &amp; Find</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H7J76MVV?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/summer-seek-and-find.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/christmas-seek-and-find.html" aria-label="Look inside Christmas Seek &amp; Find"><span class="art"><img src="assets/christmas-seek-and-find.jpg" alt="Christmas Seek &amp; Find cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/christmas-seek-and-find.html">Christmas Seek &amp; Find</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H7MK2MWQ?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/christmas-seek-and-find.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-seek-and-find.html" aria-label="Look inside Halloween Seek &amp; Find"><span class="art"><img src="assets/halloween-seek-and-find.jpg" alt="Halloween Seek &amp; Find cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-seek-and-find.html">Halloween Seek &amp; Find</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H7JDLNMW?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-seek-and-find.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-mosaics-complete.html" aria-label="Look inside Halloween Mystery Mosaics: The Complete Collection"><span class="art"><img src="assets/halloween-mosaics-complete.jpg" alt="Halloween Mystery Mosaics: The Complete Collection cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-mosaics-complete.html">Halloween Mystery Mosaics: The Complete Collection</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HKDCMRS1?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-mosaics-complete.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-word-search-easy.html" aria-label="Look inside Halloween Word Search: Easy"><span class="art"><img src="assets/halloween-word-search-easy.jpg" alt="Halloween Word Search: Easy cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-word-search-easy.html">Halloween Word Search: Easy</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HG5NLN8R?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-word-search-easy.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-word-search-hard.html" aria-label="Look inside Halloween Word Search: Hard"><span class="art"><img src="assets/halloween-word-search-hard.jpg" alt="Halloween Word Search: Hard cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-word-search-hard.html">Halloween Word Search: Hard</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHXQ9NFH?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-word-search-hard.html">Look inside</a></div></article></div></div><div class="toy" id="kit"><div class="toyhead"><h3>What you'll need for grayscale pages</h3><p>Soft, see-through color laid gently over the printed shading. Five things that help, and <a href="https://ainjection.github.io/halloween-books/best-pencils-for-grayscale-coloring.html">a short guide to why</a>.</p></div><div class="kit"><a class="kitem" href="https://www.amazon.com/dp/B00006IEEV?tag=gentlebooksho-20" target="_blank" rel="noopener sponsored"><img src="assets/kit/kit-pencils-48.jpg" alt="Open tin of soft colored pencils on a grayscale pumpkin page" loading="lazy" width="640" height="640"><span>Main set</span><strong>Prismacolor Premier, 48</strong><small>Soft, creamy, blends over the gray in one pass.</small></a><a class="kitem" href="https://www.amazon.com/dp/B07Q47C1WD?tag=gentlebooksho-20" target="_blank" rel="noopener sponsored"><img src="assets/kit/kit-pencils-72.jpg" alt="Box of 72 colored pencils, one drawing a fine line on a lace page" loading="lazy" width="640" height="640"><span>Budget set</span><strong>Staedtler 146C, 72</strong><small>Harder lead, crisp detail, fewer snapped tips.</small></a><a class="kitem" href="https://www.amazon.com/dp/B00006RVSF?tag=gentlebooksho-20" target="_blank" rel="noopener sponsored"><img src="assets/kit/kit-blender.jpg" alt="Colorless blender pencil smoothing orange shading on a pumpkin" loading="lazy" width="640" height="640"><span>Secret weapon</span><strong>Colorless blender, 12</strong><small>Melts strokes together so the page looks painted.</small></a><a class="kitem" href="https://www.amazon.com/dp/B004ZDL0K2?tag=gentlebooksho-20" target="_blank" rel="noopener sponsored"><img src="assets/kit/kit-sharpener.jpg" alt="Two-hole sharpener, sharpened pencil and shavings on a haunted house page" loading="lazy" width="640" height="640"><span>Small essential</span><strong>Two-hole sharpener</strong><small>A long point for edges, a blunt one for shading.</small></a><a class="kitem" href="https://www.amazon.com/dp/B01HCWOZTA?tag=gentlebooksho-20" target="_blank" rel="noopener sponsored"><img src="assets/kit/kit-case.jpg" alt="Open 72-slot pencil case beside a witch coloring page" loading="lazy" width="640" height="640"><span>Keep them in order</span><strong>72-slot pencil case</strong><small>A set you can see is a set you use.</small></a></div><p class="note">Links go to Amazon. As an Amazon Associate we earn from qualifying purchases.</p></div></div></section>
+<section class="world l" id="golden" style="--c:#ffb347;--deep:#241004;--w:url(packs/art/gramophone-w.webp)" data-c="#ffb347" aria-label="Golden years">
+<div class="gate"><div class="bg"><img src="packs/art/gramophone-w.webp" srcset="packs/art/gramophone-w.webp 900w, packs/art/gramophone-w2.webp 1536w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+<img class="hero" src="packs/art/gramophone-s.webp" alt="" loading="lazy" decoding="async">
+<div class="say"><div class="kick">Golden years</div><h2>Happy memories,<br><em>in big print</em></h2><p>Birthday books full of the things they will never forget, large print puzzles, and gentle exercise you can do sitting down.</p></div></div>
+<div class="in"><div class="toy"><div class="toyhead"><h3>The time machine</h3><p>Pick the year they were born.</p></div><div class="years" id="years"><button type="button" data-y="1946" aria-pressed="false">1946</button><button type="button" data-y="1951" aria-pressed="true">1951</button><button type="button" data-y="1956" aria-pressed="false">1956</button><button type="button" data-y="1957" aria-pressed="false">1957</button><button type="button" data-y="1960" aria-pressed="false">1960</button><button type="button" data-y="1966" aria-pressed="false">1966</button><button type="button" data-y="1967" aria-pressed="false">1967</button><button type="button" data-y="1977" aria-pressed="false">1977</button></div><div class="ybooks"><div class="yset" data-y="1946" hidden><article class="bk"><a class="foil cardlink" href="books/women-1946.html" aria-label="Look inside Women Born in 1946: 101 Things Only She Remembers"><span class="art"><img src="assets/women-1946.jpg" alt="Women Born in 1946: 101 Things Only She Remembers cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/women-1946.html">Women Born in 1946: 101 Things Only She Remembers</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HR7MP2PB?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/women-1946.html">Look inside</a></div></article></div><div class="yset" data-y="1951"><article class="bk"><a class="foil cardlink" href="books/women-1951.html" aria-label="Look inside Women Born in 1951: 101 Things Only She Remembers"><span class="art"><img src="assets/women-1951.jpg" alt="Women Born in 1951: 101 Things Only She Remembers cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/women-1951.html">Women Born in 1951: 101 Things Only She Remembers</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HMP5XJ88?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/women-1951.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/born-1951.html" aria-label="Look inside Born in 1951: 101 Things You Will Never Forget"><span class="art"><img src="assets/born-1951.jpg" alt="Born in 1951: 101 Things You Will Never Forget cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/born-1951.html">Born in 1951: 101 Things You Will Never Forget</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HJ2PXK3N?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/born-1951.html">Look inside</a></div></article></div><div class="yset" data-y="1956" hidden><article class="bk"><a class="foil cardlink" href="books/born-1956.html" aria-label="Look inside Born in 1956: 101 Things You Will Never Forget"><span class="art"><img src="assets/born-1956.jpg" alt="Born in 1956: 101 Things You Will Never Forget cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/born-1956.html">Born in 1956: 101 Things You Will Never Forget</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HJC5LFYL?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/born-1956.html">Look inside</a></div></article></div><div class="yset" data-y="1957" hidden><article class="bk"><a class="foil cardlink" href="books/women-1957.html" aria-label="Look inside Women Born in 1957: 101 Things Only She Remembers"><span class="art"><img src="assets/women-1957.jpg" alt="Women Born in 1957: 101 Things Only She Remembers cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/women-1957.html">Women Born in 1957: 101 Things Only She Remembers</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HPY6ZY13?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/women-1957.html">Look inside</a></div></article></div><div class="yset" data-y="1960" hidden><article class="bk"><a class="foil cardlink" href="books/born-1960.html" aria-label="Look inside Born in 1960: 101 Things You Will Never Forget"><span class="art"><img src="assets/born-1960.jpg" alt="Born in 1960: 101 Things You Will Never Forget cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/born-1960.html">Born in 1960: 101 Things You Will Never Forget</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHY8LZFG?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/born-1960.html">Look inside</a></div></article></div><div class="yset" data-y="1966" hidden><article class="bk"><a class="foil cardlink" href="books/born-1966.html" aria-label="Look inside Born in 1966: 101 Things You Will Never Forget"><span class="art"><img src="assets/born-1966.jpg" alt="Born in 1966: 101 Things You Will Never Forget cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/born-1966.html">Born in 1966: 101 Things You Will Never Forget</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHTBDD9Q?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/born-1966.html">Look inside</a></div></article></div><div class="yset" data-y="1967" hidden><article class="bk"><a class="foil cardlink" href="books/women-1967.html" aria-label="Look inside Women Born in 1967: 101 Things Only She Remembers"><span class="art"><img src="assets/women-1967.jpg" alt="Women Born in 1967: 101 Things Only She Remembers cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/women-1967.html">Women Born in 1967: 101 Things Only She Remembers</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HQBQ4S4W?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/women-1967.html">Look inside</a></div></article></div><div class="yset" data-y="1977" hidden><article class="bk"><a class="foil cardlink" href="books/women-1977.html" aria-label="Look inside Women Born in 1977: 101 Things Only She Remembers"><span class="art"><img src="assets/women-1977.jpg" alt="Women Born in 1977: 101 Things Only She Remembers cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/women-1977.html">Women Born in 1977: 101 Things Only She Remembers</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HVY7D4P2?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/women-1977.html">Look inside</a></div></article></div></div></div><i id="seniors"></i><div class="shelf"><div class="shead"><h3>Gentle exercise and care</h3><div class="ctl"><button type="button" class="ar" data-d="-1" aria-label="Previous books">&#8249;</button><button type="button" class="ar" data-d="1" aria-label="More books">&#8250;</button><button type="button" class="all" aria-pressed="false">See all 5</button></div></div>
+<div class="flow"><article class="bk"><a class="foil cardlink" href="books/chair-tai-chi.html" aria-label="Look inside Chair Tai Chi for Seniors Over 60"><span class="art"><img src="assets/chair-tai-chi.jpg" alt="Chair Tai Chi for Seniors Over 60 cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/chair-tai-chi.html">Chair Tai Chi for Seniors Over 60</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HKJ1QF7S?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/chair-tai-chi.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/sciatica-relief.html" aria-label="Look inside Sciatica Relief for Seniors"><span class="art"><img src="assets/sciatica-relief.jpg" alt="Sciatica Relief for Seniors cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/sciatica-relief.html">Sciatica Relief for Seniors</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HKS8XR7X?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/sciatica-relief.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/dementia.html" aria-label="Look inside The First 90 Days of Dementia Care"><span class="art"><img src="assets/dementia.jpg" alt="The First 90 Days of Dementia Care cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/dementia.html">The First 90 Days of Dementia Care</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H49JJR3T?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/dementia.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/memory-activity.html" aria-label="Look inside Memory Lane Activity Book"><span class="art"><img src="assets/memory-activity.jpg" alt="Memory Lane Activity Book cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/memory-activity.html">Memory Lane Activity Book</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HJW8SJX1?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/memory-activity.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/puzzles.html" aria-label="Look inside Gentle Puzzles for Seniors"><span class="art"><img src="assets/puzzles.jpg" alt="Gentle Puzzles for Seniors cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/puzzles.html">Gentle Puzzles for Seniors</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H4RZPM7P?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/puzzles.html">Look inside</a></div></article></div></div><i id="gifts"></i><div class="shelf"><div class="shead"><h3>Birthday and gift books</h3><div class="ctl"><button type="button" class="ar" data-d="-1" aria-label="Previous books">&#8249;</button><button type="button" class="ar" data-d="1" aria-label="More books">&#8250;</button><button type="button" class="all" aria-pressed="false">See all 9</button></div></div>
+<div class="flow"><article class="bk"><a class="foil cardlink" href="books/women-1977.html" aria-label="Look inside Women Born in 1977: 101 Things Only She Remembers"><span class="art"><img src="assets/women-1977.jpg" alt="Women Born in 1977: 101 Things Only She Remembers cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/women-1977.html">Women Born in 1977: 101 Things Only She Remembers</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HVY7D4P2?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/women-1977.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/women-1946.html" aria-label="Look inside Women Born in 1946: 101 Things Only She Remembers"><span class="art"><img src="assets/women-1946.jpg" alt="Women Born in 1946: 101 Things Only She Remembers cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/women-1946.html">Women Born in 1946: 101 Things Only She Remembers</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HR7MP2PB?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/women-1946.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/women-1967.html" aria-label="Look inside Women Born in 1967: 101 Things Only She Remembers"><span class="art"><img src="assets/women-1967.jpg" alt="Women Born in 1967: 101 Things Only She Remembers cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/women-1967.html">Women Born in 1967: 101 Things Only She Remembers</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HQBQ4S4W?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/women-1967.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/women-1957.html" aria-label="Look inside Women Born in 1957: 101 Things Only She Remembers"><span class="art"><img src="assets/women-1957.jpg" alt="Women Born in 1957: 101 Things Only She Remembers cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/women-1957.html">Women Born in 1957: 101 Things Only She Remembers</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HPY6ZY13?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/women-1957.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/women-1951.html" aria-label="Look inside Women Born in 1951: 101 Things Only She Remembers"><span class="art"><img src="assets/women-1951.jpg" alt="Women Born in 1951: 101 Things Only She Remembers cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/women-1951.html">Women Born in 1951: 101 Things Only She Remembers</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HMP5XJ88?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/women-1951.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/born-1951.html" aria-label="Look inside Born in 1951: 101 Things You Will Never Forget"><span class="art"><img src="assets/born-1951.jpg" alt="Born in 1951: 101 Things You Will Never Forget cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/born-1951.html">Born in 1951: 101 Things You Will Never Forget</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HJ2PXK3N?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/born-1951.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/born-1956.html" aria-label="Look inside Born in 1956: 101 Things You Will Never Forget"><span class="art"><img src="assets/born-1956.jpg" alt="Born in 1956: 101 Things You Will Never Forget cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/born-1956.html">Born in 1956: 101 Things You Will Never Forget</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HJC5LFYL?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/born-1956.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/born-1960.html" aria-label="Look inside Born in 1960: 101 Things You Will Never Forget"><span class="art"><img src="assets/born-1960.jpg" alt="Born in 1960: 101 Things You Will Never Forget cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/born-1960.html">Born in 1960: 101 Things You Will Never Forget</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHY8LZFG?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/born-1960.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/born-1966.html" aria-label="Look inside Born in 1966: 101 Things You Will Never Forget"><span class="art"><img src="assets/born-1966.jpg" alt="Born in 1966: 101 Things You Will Never Forget cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/born-1966.html">Born in 1966: 101 Things You Will Never Forget</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHTBDD9Q?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/born-1966.html">Look inside</a></div></article></div></div></div></section>
+<section class="world r" id="mystery" style="--c:#ff6a5a;--deep:#1a0708;--w:url(packs/art/detective-w.webp)" data-c="#ff6a5a" aria-label="The mystery room">
+<div class="gate"><div class="bg"><img src="packs/art/detective-w.webp" srcset="packs/art/detective-w.webp 900w, packs/art/detective-w2.webp 1536w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+<img class="hero" src="packs/art/detective-s.webp" alt="" loading="lazy" decoding="async">
+<div class="say"><div class="kick">The mystery room</div><h2>Everyone has<br><em>an alibi</em></h2><p>Whodunit logic puzzles you solve with a pencil. Place every suspect on the floor plan. Whoever shares a room with the body is the killer.</p></div></div>
+<div class="in"><div class="shelf"><div class="shead"><h3>Whodunit logic puzzles</h3><div class="ctl"><button type="button" class="ar" data-d="-1" aria-label="Previous books">&#8249;</button><button type="button" class="ar" data-d="1" aria-label="More books">&#8250;</button><button type="button" class="all" aria-pressed="false">See all 3</button></div></div>
+<div class="flow"><article class="bk"><a class="foil cardlink" href="books/records-dont-lie.html" aria-label="Look inside Records Don&#x27;t Lie: A Murder Mystery Puzzle Book"><span class="art"><img src="assets/records-dont-lie.jpg" alt="Records Don&#x27;t Lie: A Murder Mystery Puzzle Book cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/records-dont-lie.html">Records Don&#x27;t Lie: A Murder Mystery Puzzle Book</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HRT1178V?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/records-dont-lie.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/whodunit-naughty-list.html" aria-label="Look inside Whodunit Puzzles for Adults: The Naughty List Murders"><span class="art"><img src="assets/whodunit-naughty-list.jpg" alt="Whodunit Puzzles for Adults: The Naughty List Murders cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/whodunit-naughty-list.html">Whodunit Puzzles for Adults: The Naughty List Murders</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HNH15RH4?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/whodunit-naughty-list.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/whodunit-cozy-village.html" aria-label="Look inside Whodunit Puzzles for Adults: Cozy Village Murders"><span class="art"><img src="assets/whodunit-cozy-village.jpg" alt="Whodunit Puzzles for Adults: Cozy Village Murders cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/whodunit-cozy-village.html">Whodunit Puzzles for Adults: Cozy Village Murders</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HNGPTYRK?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/whodunit-cozy-village.html">Look inside</a></div></article></div></div><div class="toy vid"><div class="toyhead"><h3>Watch a case get solved</h3><p>No guessing and nothing gory. Every case has exactly one answer, with hints and full solutions at the back.</p><a class="cta" href="books/whodunit-cozy-village.html">Look inside the first book</a></div><video controls playsinline preload="none" poster="assets/video/whodunit-how-to-solve.jpg"><source src="assets/video/whodunit-how-to-solve.mp4" type="video/mp4"></video></div></div></section>
+<section class="world l" id="poetry" style="--c:#e6a8ff;--deep:#160a26;--w:url(packs/art/moth-w.webp)" data-c="#e6a8ff" aria-label="Poetry by Janice Kingsley">
+<div class="gate"><div class="bg"><img src="packs/art/moth-w.webp" srcset="packs/art/moth-w.webp 900w, packs/art/moth-w2.webp 1536w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+<img class="hero" src="packs/art/moth-s.webp" alt="" loading="lazy" decoding="async">
+<div class="say"><div class="kick">Poetry by Janice Kingsley</div><h2>Gentle poems for<br><em>a long night</em></h2><p>Short, honest poems for grief, heartbreak and love, with soft watercolor paintings throughout.</p><div class="btns"><a class="cta" href="https://ainjection.github.io/janice-kingsley/?src=gentle-poetry">Visit Janice's poetry page</a><a class="cta alt" href="books/where-you-are-now.html">Where You Are Now, on Amazon</a></div></div></div>
+<div class="in"><div class="fan"><a href="https://ainjection.github.io/janice-kingsley/?src=gentle-poetry-books" aria-label="Janice Kingsley's poetry books"><img src="https://ainjection.github.io/janice-kingsley/assets/cover-still-learning-to-leave.jpg" alt="Still Learning to Leave cover" loading="lazy"><img src="https://ainjection.github.io/janice-kingsley/assets/cover-where-you-are-now.jpg" alt="Where You Are Now cover" loading="lazy"><img src="https://ainjection.github.io/janice-kingsley/assets/cover-you-still-give-me-butterflies.jpg" alt="You Still Give Me Butterflies cover" loading="lazy"></a></div></div></section>
+<section class="world r" id="season" style="--c:#a45bff;--deep:#12062b;--w:url(packs/art/ghost-w.webp)" data-c="#a45bff" aria-label="The Halloween shelf">
+<div class="gate"><div class="bg"><img src="packs/art/ghost-w.webp" srcset="packs/art/ghost-w.webp 900w, packs/art/ghost-w2.webp 1536w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+<img class="hero" src="packs/art/ghost-s.webp" alt="" loading="lazy" decoding="async">
+<div class="say"><div class="kick">The Halloween shelf</div><h2>Spooky,<br><em>never scary</em></h2><p>Coloring, hidden pictures, color-by-number mysteries and big print word searches. Open all year.</p><a class="cta" href="https://ainjection.github.io/halloween-books/?src=gentle-season">Enter the Halloween Shelf</a></div></div>
+<div class="in"><i id="halloween"></i><div class="shelf"><div class="shead"><h3>Halloween books</h3><div class="ctl"><button type="button" class="ar" data-d="-1" aria-label="Previous books">&#8249;</button><button type="button" class="ar" data-d="1" aria-label="More books">&#8250;</button><button type="button" class="all" aria-pressed="false">See all 10</button></div></div>
+<div class="flow"><article class="bk"><a class="foil cardlink" href="books/halloween-pocket-sudoku.html" aria-label="Look inside Pocket Sudoku: Halloween Edition"><span class="art"><img src="assets/halloween-pocket-sudoku.jpg" alt="Pocket Sudoku: Halloween Edition cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-pocket-sudoku.html">Pocket Sudoku: Halloween Edition</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HL6G178R?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-pocket-sudoku.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-mosaics-vol1.html" aria-label="Look inside Halloween Mystery Mosaics, Volume One"><span class="art"><img src="assets/halloween-mosaics-vol1.jpg" alt="Halloween Mystery Mosaics, Volume One cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-mosaics-vol1.html">Halloween Mystery Mosaics, Volume One</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HKDV7FFW?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-mosaics-vol1.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-mosaics-vol2.html" aria-label="Look inside Halloween Mystery Mosaics, Volume Two"><span class="art"><img src="assets/halloween-mosaics-vol2.jpg" alt="Halloween Mystery Mosaics, Volume Two cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-mosaics-vol2.html">Halloween Mystery Mosaics, Volume Two</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HKDD3VKC?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-mosaics-vol2.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-mosaics-complete.html" aria-label="Look inside Halloween Mystery Mosaics: The Complete Collection"><span class="art"><img src="assets/halloween-mosaics-complete.jpg" alt="Halloween Mystery Mosaics: The Complete Collection cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-mosaics-complete.html">Halloween Mystery Mosaics: The Complete Collection</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HKDCMRS1?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-mosaics-complete.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-grayscale-vol1.html" aria-label="Look inside Halloween Grayscale: Vol. 1"><span class="art"><img src="assets/halloween-grayscale-vol1.jpg" alt="Halloween Grayscale: Vol. 1 cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-grayscale-vol1.html">Halloween Grayscale: Vol. 1</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HGVBNKZS?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-grayscale-vol1.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-grayscale-vol2.html" aria-label="Look inside Halloween Grayscale: Vol. 2"><span class="art"><img src="assets/halloween-grayscale-vol2.jpg" alt="Halloween Grayscale: Vol. 2 cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-grayscale-vol2.html">Halloween Grayscale: Vol. 2</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HGVLK1VQ?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-grayscale-vol2.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-grayscale-complete.html" aria-label="Look inside Halloween Grayscale: Complete Collection"><span class="art"><img src="assets/halloween-grayscale-complete.jpg" alt="Halloween Grayscale: Complete Collection cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-grayscale-complete.html">Halloween Grayscale: Complete Collection</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HGVDWKP4?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-grayscale-complete.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-seek-and-find.html" aria-label="Look inside Halloween Seek &amp; Find"><span class="art"><img src="assets/halloween-seek-and-find.jpg" alt="Halloween Seek &amp; Find cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-seek-and-find.html">Halloween Seek &amp; Find</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0H7JDLNMW?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-seek-and-find.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-word-search-easy.html" aria-label="Look inside Halloween Word Search: Easy"><span class="art"><img src="assets/halloween-word-search-easy.jpg" alt="Halloween Word Search: Easy cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-word-search-easy.html">Halloween Word Search: Easy</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HG5NLN8R?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-word-search-easy.html">Look inside</a></div></article><article class="bk"><a class="foil cardlink" href="books/halloween-word-search-hard.html" aria-label="Look inside Halloween Word Search: Hard"><span class="art"><img src="assets/halloween-word-search-hard.jpg" alt="Halloween Word Search: Hard cover" loading="lazy" decoding="async"></span><i class="holo"></i></a>
+<h3><a class="cardlink" href="books/halloween-word-search-hard.html">Halloween Word Search: Hard</a></h3><div class="acts"><a class="buy" href="https://www.amazon.com/dp/B0HHXQ9NFH?tag=gentlebooksho-20" target="_blank" rel="noopener">Amazon</a><a class="look peek" href="books/halloween-word-search-hard.html">Look inside</a></div></article></div></div></div></section>
+<footer class="foot"><div><div class="brand2">The Gentle Bookshop</div><p>Gentle books for little ones and golden years. Book links go to Amazon.</p></div>
+<div class="flinks"><a href="https://amazon.com/author/thegentlebookshop" target="_blank" rel="noopener">All our books on Amazon</a><a href="about.html">About</a><a href="https://www.youtube.com/@TheGentleBookshop" target="_blank" rel="noopener">YouTube</a><a href="bonus.html">Bonus pictures</a><a href="https://ainjection.github.io/halloween-books/?src=gentle-footer">The Halloween Shelf</a><a href="https://ainjection.github.io/janice-kingsley/?src=gentle-footer">Poetry by Janice Kingsley</a><a href="https://ainjection.github.io/christmas-books/?src=gentle-footer">The Christmas Shelf</a><a href="#top">Back to the worlds</a></div>
+<p class="fine">As an Amazon Associate I earn from qualifying purchases.</p></footer>
+<canvas id="embers" aria-hidden="true"></canvas>
+<script>window.GENTLE_QA = [{"q": "Why do I feel dizzy when I spin around?", "a": "Spinning swirls tiny liquid inside your ears that helps you balance. When you stop, it keeps swirling for a moment, so the world seems to spin too.", "book": "big-book-of-why-little-ones"}, {"q": "Why is everyone's fingerprint different?", "a": "The tiny ridges on your fingertips grow in a one of a kind swirl, so nobody in the world has ones exactly like yours.", "book": "big-book-of-why-little-ones"}, {"q": "Why do some people have freckles?", "a": "Freckles are tiny brown dots where a bit more of your skin's own color has gathered. Sunshine can make them a little darker or make more appear.", "book": "big-book-of-why-little-ones"}, {"q": "Why do I have eyelashes?", "a": "Eyelashes are like tiny fences that catch dust before it reaches your eyes. They also blink shut fast to protect your eyes from anything flying towards them.", "book": "big-book-of-why-little-ones"}, {"q": "Why does everyone's voice sound different?", "a": "Your voice box, throat and mouth are shaped just a little differently from everyone else's. That special shape gives your voice its very own sound.", "book": "big-book-of-why-little-ones"}, {"q": "Why do I get butterflies in my tummy?", "a": "A nervous or excited feeling sends a fluttery signal down to your tummy. It is not real butterflies, just your body reacting to a big feeling.", "book": "big-book-of-why-little-ones"}, {"q": "Why do we fart?", "a": "Every fart starts as gas inside your gut. Some of it is air you swallowed while eating, talking or gulping a fizzy drink.", "book": "gross-book-of-why"}, {"q": "Why does poo smell?", "a": "Poo is mostly water, plus leftover food, worn-out cells from inside you, and an enormous number of bacteria. Those bacteria are the reason for the smell.", "book": "gross-book-of-why"}]</script>
+<script src="shop.js"></script>
 <script src="track.js" defer></script>
-</body>
-</html>
+</body></html>
