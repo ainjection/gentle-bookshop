@@ -37,7 +37,7 @@
     } catch (e) {}
   }
   send('view');
-  document.addEventListener('click', function (ev) {
+  function onClick(ev) {
     var a = ev.target.closest && ev.target.closest('a');
     if (!a || !a.href) return;
     if (a.href.indexOf('amazon.') !== -1) {
@@ -46,5 +46,13 @@
     } else if (a.classList.contains('peek') || a.classList.contains('cardlink')) {
       send('lookinside', (a.getAttribute('href') || '').replace(/^books\//, '').replace(/\.html$/, ''));
     }
-  }, true);
+  }
+  document.addEventListener('click', onClick, true);
+  /* The 3D packs live in a frame on the home page: count their Amazon clicks too. */
+  var pf = document.getElementById('packsframe');
+  if (pf) {
+    var hook = function () { try { pf.contentDocument.addEventListener('click', onClick, true); } catch (e) {} };
+    if (pf.contentDocument && pf.contentDocument.readyState === 'complete' && pf.contentWindow.location.href !== 'about:blank') hook();
+    pf.addEventListener('load', hook);
+  }
 })();

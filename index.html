@@ -21,6 +21,13 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 html,body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body)}
 a{color:inherit}
 
+/* packs: the front of the shop */
+.packs{position:relative;height:100vh;height:100svh;min-height:560px;background:#07060b;padding-top:62px;display:flex;flex-direction:column}
+.packs iframe{flex:1;width:100%;border:0;display:block;min-height:0}
+.nav.dark{background:#07060b;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}.nav.dark .brand,.nav.dark .brand span{color:#fac846}.nav.dark .links a{color:#fcf7ec}
+.nav.dark .pill{background:#ffffff1c;color:#fff!important;box-shadow:inset 0 0 0 1.5px #ffffff4d;border-color:transparent}.nav.dark .links a{white-space:nowrap}
+.nav.dark .pill[title],.nav.dark #sound{display:none}
+.packs .down{display:block;text-align:center;padding:12px;font-weight:800;color:#fac846;text-decoration:none;background:#07060b}.packs .down:hover{text-decoration:underline}
 /* nav */
 .nav{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:10px clamp(16px,4vw,44px);padding-top:calc(10px + env(safe-area-inset-top,0px));
   background:linear-gradient(rgba(252,247,236,.92),rgba(252,247,236,.6));backdrop-filter:blur(6px);box-shadow:0 1px 0 rgba(16,92,100,.08)}
@@ -313,8 +320,8 @@ h1 em{font-style:normal;color:var(--orange)}
 </head>
 <body>
 
-<nav class="nav" aria-label="Main">
-  <a class="brand" href="#top"><img src="assets/logo.png" alt=""><span>The Gentle Bookshop</span></a>
+<nav class="nav dark" aria-label="Main">
+  <a class="brand" href="#packs-top"><img src="assets/logo.png" alt=""><span>The Gentle Bookshop</span></a>
   <div class="links">
     <a href="#little">Little ones</a><a href="#curious">Curious kids</a><a href="#learning">Handwriting</a><a href="#golden">Golden years</a><a href="#mystery">Mysteries</a><a href="#poetry">Poetry</a><a href="#season">Halloween</a>
   </div>
@@ -322,6 +329,11 @@ h1 em{font-style:normal;color:var(--orange)}
   <span class="pill" title="Hidden baby hedgehogs found">Hedgehogs<span class="hide-sm"> found</span> <b id="hcount">0/5</b></span>
   <button class="pill" id="sound" type="button" aria-pressed="false">Sound <b>off</b></button>
 </nav>
+
+<section class="packs" id="packs-top" aria-label="Tear open a pack of our books">
+  <iframe id="packsframe" src="packs/index.html" title="Three foil packs of books in 3D. Tear one open."></iframe>
+  <a class="down" href="#top">Or walk around the shop</a>
+</section>
 
 <section class="street" id="top" aria-label="The Gentle Bookshop">
   <div id="sun"></div>
@@ -919,6 +931,7 @@ h1 em{font-style:normal;color:var(--orange)}
   requestAnimationFrame(tick);
 })();
 </script>
+<script>new IntersectionObserver(e=>document.querySelector('.nav').classList.toggle('dark',e[e.length-1].isIntersecting),{rootMargin:'-70px 0px 0px'}).observe(document.getElementById('packs-top'));</script>
 <script src="track.js" defer></script>
 </body>
 </html>
